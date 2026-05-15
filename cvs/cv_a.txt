@@ -1,0 +1,39 @@
+John Doe
+john.doe@example.com | 555-0199 | github.com/johndoe
+
+SUMMARY
+Retail Operations Manager with 8 years of leadership experience transitioning into web
+development. Completed self-directed study in modern web technologies over the past year.
+Looking for a junior developer role where I can apply my project delivery and
+problem-solving background.
+
+EXPERIENCE
+
+Store Manager | Retail Mart Inc | 2016 - 2024
+- Led a team of 15 employees across two departments.
+- Reduced inventory discrepancies by 30% by introducing a tracking spreadsheet system.
+- Coordinated with vendors and managed a quarterly budget of $200k.
+- Implemented a new POS workflow that cut checkout time by 15%.
+
+Sales Associate | Retail Mart Inc | 2014 - 2016
+- Assisted customers on the floor and operated POS terminals.
+- Trained three new hires on store procedures.
+
+PROJECTS
+
+Personal E-commerce Dashboard (2023)
+Built a full-stack inventory dashboard to replace the manual spreadsheets I used at work.
+- Frontend in React with Redux for state management.
+- Backend REST API built with Node.js and Express.
+- PostgreSQL database designed from scratch — modeled products, categories, and stock levels.
+- Styled with Tailwind CSS, deployed on Vercel.
+- Added a basic authentication layer using JWT.
+
+Automated Inventory Report Tool (2024)
+Got tired of exporting CSVs manually every week, so I wrote a Python script to do it.
+- Pulls data from three CSV sources, merges and cleans with Pandas.
+- Outputs a formatted weekly summary and emails it automatically via smtplib.
+
+EDUCATION
+B.A. Business Administration | State University | 2014
+Full-Stack Web Development Bootcamp | CodeCademy Online | 2023
