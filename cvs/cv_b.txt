@@ -1,57 +1,26 @@
-Maria Garcia
-maria.garcia@gmail.com | github.com/mariabuilds | mariabuilds.dev
+# CV_B: Bootcamp / Self-taught
+# Profile: No formal titles; skills expressed informally; portfolio links instead of history.
 
-Hey, I'm Maria. I've been building things on the web for about two years now, mostly
-on my own. I don't have a formal CS degree or a job title that says "developer" yet,
-but I've shipped real projects that people actually use. I'm looking for a first role
-where I can keep growing.
+Jane Smith
+janey_dev_99@email.com
+Portfolio: github.com/janesmithcodes
 
---- THINGS I'VE BUILT ---
+ABOUT ME
+I love building things for the web! I've been learning to code for the last year through freeCodeCamp and various online resources. I focus on making apps that help people stay organized.
 
-Recipe Sharing App (still live at mariabuilds.dev/recipes)
-My first real full-stack project. Users can create accounts, post recipes with images,
-and leave comments. I built the whole thing myself.
-- Vue.js on the front, Express + MongoDB on the back.
-- Image uploads handled with Multer, stored in Cloudinary.
-- Deployed on Railway. About 200 active users found it organically.
+SKILLS
+- I used React a lot in my last few projects.
+- Did some Python scripting for data stuff.
+- Pretty good with JavaScript and HTML/CSS.
+- Know how to use Git and GitHub.
+- Learning about databases now (SQL).
+- I've done some Figma designs too.
 
-Budget Tracker CLI tool
-A command-line app I built to manage my own finances because I couldn't find one I liked.
-- Written in Python. Uses SQLite to persist data locally.
-- Supports categories, monthly summaries, and CSV exports.
-- Published on GitHub, picked up a few stars.
+THINGS I'VE BUILT
+- TaskMaster App: A simple to-do list where you can drag and drop tasks. I used React and Framer Motion for the animations.
+- Weather Looker: Pulls data from an API to show the weekly forecast. Used plain JS for this.
+- Recipe Book: A place to save your favorite meals. Built with a Firebase backend.
 
-Weather Dashboard (learning project)
-Built this to get comfortable with external APIs and async JavaScript.
-- Vanilla JS frontend, no framework.
-- Pulls from OpenWeatherMap API, displays 5-day forecast with charts using Chart.js.
-- Fully responsive, mobile-first layout with CSS Grid.
-
-Open Source Contributions
-- Fixed a pagination bug in a Vue component library (merged PR, ~800 GitHub stars repo).
-- Translated documentation to Spanish for a beginner Python tutorial project.
-
---- WHAT I KNOW ---
-
-Languages:    JavaScript, Python, some HTML/CSS (obviously)
-Frameworks:   Vue.js, Express, a bit of React (still learning)
-Databases:    MongoDB, SQLite, starting to learn PostgreSQL
-Tools:        Git, GitHub, VS Code, Postman, Railway, Cloudinary
-Other:        REST APIs, basic auth flows, responsive design, CLI tools
-
---- WHERE I LEARNED ---
-
-The Odin Project (full curriculum, completed 2023)
-freeCodeCamp — JavaScript Algorithms and Data Structures (certified 2022)
-A lot of YouTube, docs, and Stack Overflow if I'm being honest.
-
---- WORK HISTORY (not tech, but still me) ---
-
-Barista | Café Lumiere | 2021 - 2023
-Kept the place running during morning rush. Got very good at staying calm under pressure
-and figuring out problems fast.
-
-Administrative Assistant | Local NGO | 2019 - 2021
-Managed scheduling, communications, and internal spreadsheets for a team of 12.
-Built a few Excel macros to automate recurring reports — that's actually what got me
-interested in coding.
+EDUCATION
+GED
+Self-taught developer via online platforms.

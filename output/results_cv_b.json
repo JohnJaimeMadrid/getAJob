@@ -1,0 +1,116 @@
+{
+  "cv_id": "cv_b",
+  "profile": {
+    "esco_skill_uris": [],
+    "esco_occupation_uris": [],
+    "isco_codes": [],
+    "occupation_labels": [],
+    "fallback_skills": [
+      "React",
+      "Python",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Git",
+      "GitHub",
+      "SQL",
+      "Figma",
+      "Framer Motion",
+      "API",
+      "Firebase"
+    ],
+    "inferred_seniority": "junior"
+  },
+  "top_skills": [
+    "React",
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "matches": [
+    {
+      "rank": 1,
+      "listing": {
+        "title": "Web Developer",
+        "company": "Reed",
+        "description": "Web Developer Agile, WCAG 2.1 AA compliance, MVC, ASP.NET, C#.NET, .Net Core, Web API, Entity Framework, HTML, CSS, JavaScript, Angular, Umbraco, UI/UX, Responsive design, OWASP security, Azure cloud hosting, SQL server, CI/CD pipelines Remote with occasional travel 3 months initial contract \u2013 likely to extend 600-700 per day via Umbrella Only SC Clearable candidates will be considered (minimum 5 years continuous UK residency) We are seeking a Senior Web Developer to lead development efforts wi\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5720681583?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=CBAEC5D8EC81DBD2ABB2595942B87EA68CF17275"
+      },
+      "score": 0.208,
+      "matched_skills": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL",
+        "API"
+      ]
+    },
+    {
+      "rank": 2,
+      "listing": {
+        "title": "Data Analyst",
+        "company": "Tenth Revolution Group",
+        "description": "Data Analyst - South Coast (Hampshire area) - On-site (5 days) - SQL / BigQuery - GCP - Salary up to \u00a340,000 This fast-growing, mission-led technology company is at an exciting stage of its journey. Founded within the last few years and backed by external investment, the business has scaled rapidly to around 25 employees and now processes tens of millions per year in subscription revenue. Data plays a critical role in the company's next phase of growth. Core reporting has already been establish\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5709768658?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=40BA38649111C84F4FBE359F1D873AE20F0D10BA"
+      },
+      "score": 0.083,
+      "matched_skills": [
+        "SQL",
+        "API"
+      ]
+    },
+    {
+      "rank": 3,
+      "listing": {
+        "title": "Software Developer",
+        "company": "Oscar Technology",
+        "description": "Full Stack Developer - C# .Net Core/JavaScript/SQL - \u00a345,000 - Coventry The Role A constantly evolving software house who specialise in the logistics industry are expanding their development team. You will be collaborating within a team of 6 developers, on a combination of both greenfield applications as well as adding innovative features to their current product suite. There will also be the opportunity to have influence on chosen languages and technologies moving forward. This role will also \u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5720684114?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=7B9D20EE2ED308EE7DC966DBD54C30CD18FF15E9"
+      },
+      "score": 0.083,
+      "matched_skills": [
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "rank": 4,
+      "listing": {
+        "title": "Software Developer",
+        "company": "Matched Group",
+        "description": "Software Engineer Tech : AWS, NodeJS, TypeScript, JavaScript, ReactJS, React Native (back end leaning) Why? start-up financial services, revolutionising the industry Start : ASAP Location : Hybrid - 1-3 days in the office (Central London) Our Client A start-up FinTech is launching credit card, personal loans and insurance offerings aimed at delivering fair, flexible, and user-friendly financial products to consumers. The organisation is committed to empowering individuals by enhancing their und\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5728131166?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=23BCF53DE053357A7936FD790F32B83865846072"
+      },
+      "score": 0.083,
+      "matched_skills": [
+        "React",
+        "JavaScript"
+      ]
+    },
+    {
+      "rank": 5,
+      "listing": {
+        "title": "Software Developer",
+        "company": "Harnham - Data & Analytics Recruitment",
+        "description": "SOFTWARE DEVELOPER \u00a350,000 LONDON Our client is looking for a Software Developer to join a well-established, digital-first organisation with a heavy investment in data, analytics, and modern engineering practices. This is a growth role for someone who enjoys writing clean, well-structured Python, taking ownership of production code, and working in an environment where adaptability and collaboration really matter. THE COMPANY A UK-based, consumer-facing organisation operating at national scale, \u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5707657938?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=736ADCCEB38604A987BDB27CB9CB30FDB9339D1B"
+      },
+      "score": 0.083,
+      "matched_skills": [
+        "Python",
+        "Git"
+      ]
+    }
+  ]
+}

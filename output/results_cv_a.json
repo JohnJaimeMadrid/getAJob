@@ -1,0 +1,39 @@
+{
+  "cv_id": "cv_a",
+  "profile": {
+    "esco_skill_uris": [],
+    "esco_occupation_uris": [
+      "http://data.europa.eu/esco/occupation/9e81adde-9983-44fa-b74b-c548d0dbfbdd",
+      "http://data.europa.eu/esco/occupation/5c1eba1e-7820-4287-9746-4c5906320100"
+    ],
+    "isco_codes": [
+      "9e81adde-9983-44fa-b74b-c548d0dbfbdd",
+      "5c1eba1e-7820-4287-9746-4c5906320100"
+    ],
+    "occupation_labels": [
+      "shop manager",
+      "sales support assistant"
+    ],
+    "fallback_skills": [
+      "React",
+      "Node.js",
+      "Express",
+      "Redux",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Vercel",
+      "Python",
+      "Pandas",
+      "Full-Stack Web Development"
+    ],
+    "inferred_seniority": "junior"
+  },
+  "top_skills": [
+    "React",
+    "Node.js",
+    "Express",
+    "Redux",
+    "PostgreSQL"
+  ],
+  "matches": []
+}

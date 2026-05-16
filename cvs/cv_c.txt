@@ -1,59 +1,33 @@
-Carlos Mendez
-carlos.mendez.dev@gmail.com | linkedin.com/in/carlosmendezdev | Bogotá, Colombia (open to remote)
+# CV_C: Freelancer
+# Profile: Non-linear; 6-8 short engagements; inconsistent terminology; gaps.
 
-I've been working independently as a freelance developer for the past five years across
-a mix of clients, contract roles, and short-term projects. My stack and focus have shifted
-a bit over time depending on what clients needed, so my history looks messier than someone
-who's been in a single company — but I've shipped a lot and learned to adapt fast.
-Looking to move into a stable full-time or long-term contract role.
+Carlos Rodriguez
+Freelance Web Developer
+carlos.web.projects@resumemail.com
 
-== WORK / CONTRACTS ==
+WORK HISTORY
 
-Freelance Web Developer | Self-employed | 2019 - present
-(Various clients — selected projects below)
+Freelance Developer | Various Clients | Jan 2023 - Present
+- Built custom Wordpress sites for local businesses.
+- Optimized SEO and page speed for a nutrition blog.
+- Fixed layout issues on a Shopify store.
 
-  Client: Local Restaurant Chain (2024, 3 months)
-  Built an internal ordering dashboard for kitchen staff.
-  React frontend, Firebase for real-time order updates, deployed on Netlify.
-  Handed off with documentation and a short training session for staff.
+Contract Developer | TechSolutions LLC | June 2022 - Dec 2022
+- Maintained a legacy backend for a logistics company.
+- Worked with PHP and MySQL.
 
-  Client: Digital Marketing Agency (2023, 6 months)
-  Maintained and extended WordPress sites for 4 agency clients.
-  Custom PHP for plugin modifications, ACF for content management.
-  Also set up basic Google Analytics 4 and Tag Manager configurations.
+Independent Contractor | Creative Media Agency | Feb 2022 - May 2022
+- Developed interactive landing pages using jQuery and Bootstrap.
+- Collaborated with designers for pixel-perfect implementation.
 
-  Client: EdTech Startup (2023, 4 months)
-  Helped rebuild their course platform frontend from jQuery to React.
-  Worked alongside their one full-time dev. Used Jira, daily standups, Git branching.
+[Gap: Travel and Personal Projects]
 
-  Client: E-commerce Store (2022, 2 months)
-  Shopify theme customization and Liquid templating.
-  Integrated a third-party review widget and fixed mobile layout issues.
+Junior Web Developer | StartUp Inc | Jan 2021 - Oct 2021
+- Helped build the MVP for a food delivery app.
+- Used Vue.js and Firebase.
 
-  Client: Accounting Firm (2022, 3 months)
-  Built a simple internal tool in Python + Flask to generate PDF reports from spreadsheet
-  data. Non-technical users needed something that didn't require opening a terminal.
-  Used ReportLab for PDF generation, deployed on a cheap VPS.
+SKILLS
+WordPress, PHP, MySQL, Shopify, SEO, jQuery, Bootstrap, Vue.js, Firebase, Git.
 
-  Client: Personal Trainer (2021, 6 weeks)
-  Landing page and booking form. HTML, CSS, vanilla JS, Calendly embed.
-  Fast turnaround, client was happy.
-
-Junior Developer | Agencia Digital Bogotá | 2019 - 2020 (part-time while freelancing)
-Maintained a legacy PHP/MySQL CMS for internal use.
-Fixed bugs, wrote basic SQL queries, added small features as requested.
-
-== STUFF I'M COMFORTABLE WITH ==
-
-Frontend:    React, Vue (basic), HTML, CSS, Tailwind, vanilla JS, WordPress, Shopify/Liquid
-Backend:     Node.js, Express, Flask, PHP (enough to be dangerous), Firebase
-Data/DB:     MySQL, PostgreSQL (basic), SQLite, spreadsheet automation
-Tools:       Git, GitHub, Netlify, Vercel, cPanel, basic Linux/VPS administration
-Other:       Google Analytics, Tag Manager, REST APIs, PDF generation, client communication
-
-== EDUCATION ==
-
-Systems Engineering (incomplete, 3 semesters) | Universidad Nacional | 2017 - 2018
-Dropped out for financial reasons. Learned more freelancing anyway.
-
-Various online courses (Udemy, Platzi) — React, Node.js, Python basics (2019 - 2022)
+EDUCATION
+Associate Degree in Information Technology | City College

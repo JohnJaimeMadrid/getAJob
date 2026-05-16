@@ -1,0 +1,93 @@
+{
+  "cv_id": "cv_c",
+  "profile": {
+    "esco_skill_uris": [],
+    "esco_occupation_uris": [
+      "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+      "http://data.europa.eu/esco/occupation/42c769cd-4c60-4bac-94d2-29a492b82b74",
+      "http://data.europa.eu/esco/occupation/836f0a96-7546-4003-9fc8-714fc79199d4",
+      "http://data.europa.eu/esco/occupation/ba3bacd4-73e9-4861-a9c0-f89f1f28055a",
+      "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
+    ],
+    "isco_codes": [
+      "c40a2919-48a9-40ea-b506-1f34f693496d",
+      "42c769cd-4c60-4bac-94d2-29a492b82b74",
+      "836f0a96-7546-4003-9fc8-714fc79199d4",
+      "ba3bacd4-73e9-4861-a9c0-f89f1f28055a"
+    ],
+    "occupation_labels": [
+      "web developer",
+      "scopist",
+      "contract engineer",
+      "construction general contractor"
+    ],
+    "fallback_skills": [
+      "WordPress",
+      "PHP",
+      "MySQL",
+      "Shopify",
+      "SEO",
+      "jQuery",
+      "Bootstrap",
+      "Vue.js",
+      "Firebase",
+      "Git"
+    ],
+    "inferred_seniority": "mid"
+  },
+  "top_skills": [
+    "WordPress",
+    "PHP",
+    "MySQL",
+    "Shopify",
+    "SEO"
+  ],
+  "matches": [
+    {
+      "rank": 1,
+      "listing": {
+        "title": "Web Developer",
+        "company": "Robert Half",
+        "description": "Contract Web Developer Role: Web Developer Competitive Daily Rate Location: Gloucestershire On Site Requirements: Hybrid ( Expected 2 days on site per week) Our client is looking for a Web Developer to join their team, you will be responsible for developing, maintaining, and optimising websites, internal applications, and digital platforms. Responsibilities Develop and maintain websites, web apps, and digital platforms using WordPress, HubSpot, Node.js, and modern web technologies. Build new fe\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5721899900?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=AD0E482DA485160CB9FE535512E74690F468DD4A"
+      },
+      "score": 0.1,
+      "matched_skills": [
+        "WordPress",
+        "Git"
+      ]
+    },
+    {
+      "rank": 2,
+      "listing": {
+        "title": "Web Developer",
+        "company": "Erin Associates",
+        "description": "Web Developer \u2013 Derby \u00a340,000 - \u00a350,000  great benefits An established, double-digit million-pound revenue client of mine is on the market for an experienced Web Developer to manage and develop their internal platform. This role requires an experienced Developer, who is happy to accept ownership of all things Development within the business, whilst making suggestions for platform improvements and highlighting new technologies that may be beneficial.As a Web Developer, you will ensure accessibil\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5716236151?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=A12CE5715BFC2979B8ABB7E12A8B8AB98534E21D"
+      },
+      "score": 0.05,
+      "matched_skills": [
+        "Git"
+      ]
+    },
+    {
+      "rank": 3,
+      "listing": {
+        "title": "Web Developer",
+        "company": "Proactive Appointments",
+        "description": "Web Developer 100% On-site position We are seeking a skilled Full-Stack Web Developer to join our clients growing technical team. This role is ideal for someone who thrives in a dynamic environment, takes a proactive approach to problem-solving, and is passionate about building high-performing digital experiences with a mobile-first mindset. As a key member of the development function, you will work across both front-end and back-end technologies, contributing to the design, build and optimisat\u2026",
+        "tags": [],
+        "source": "adzuna",
+        "url": "https://www.adzuna.co.uk/jobs/land/ad/5715960098?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=873545966D44B4FF515529B37FB88A1133767F24"
+      },
+      "score": 0.05,
+      "matched_skills": [
+        "Git"
+      ]
+    }
+  ]
+}
