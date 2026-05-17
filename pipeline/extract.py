@@ -1,10 +1,6 @@
 import json
-import os
-import google.generativeai as genai
+import anthropic
 from pipeline.models import RawCV, ExtractedProfile
-from dotenv import load_dotenv
-
-load_dotenv()
 
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
@@ -19,7 +15,8 @@ Return ONLY a valid JSON object with exactly these fields:
   "skills_mentioned": [string],
   "project_descriptions": [string],
   "education": [string],
-  "inferred_seniority": "junior" | "mid" | "senior" | "unclear"
+  "inferred_seniority": "junior" | "mid" | "senior" | "unclear",
+  "suggested_job_roles": [string]
 }
 
 Field rules:
@@ -31,22 +28,31 @@ Field rules:
 - inferred_seniority: infer from years of experience, title language, and complexity of
   described work. Return "unclear" only if genuinely ambiguous.
 - raw_titles: include all job titles exactly as written. Do not normalize.
+- suggested_job_roles: return 2–3 short job-board search strings that would find roles
+  matching this candidate's skills and experience level. Use plain English that a
+  recruiter would type: e.g. "Python backend developer", "data analyst", "junior React
+  engineer". Do not use ESCO taxonomy language.
 
 No preamble. No explanation. No markdown. Return only the JSON object.
 """.strip()
 
-model = genai.GenerativeModel("gemini-3-flash-preview")
+client = anthropic.Anthropic()
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 
 def extract(cv: RawCV) -> ExtractedProfile:
-    response = model.generate_content(SYSTEM_PROMPT + "\n\n" + cv.raw_text)
-    
+    response = client.messages.create(
+        model="claude-opus-4-7",
+        max_tokens=1024,
+        system=SYSTEM_PROMPT,
+        messages=[{"role": "user", "content": cv.raw_text}]
+    )
+    text = response.content[0].text.strip()
+
     try:
-        data = json.loads(response.text.strip())
+        data = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(
-            f"Gemini returned invalid JSON for {cv.source_path}: {e}\n{response.text.strip()}"
+            f"Claude returned invalid JSON for {cv.source_path}: {e}\n{text}"
         )
 
     return ExtractedProfile(
@@ -56,5 +62,6 @@ def extract(cv: RawCV) -> ExtractedProfile:
         skills_mentioned=data.get("skills_mentioned", []),
         project_descriptions=data.get("project_descriptions", []),
         education=data.get("education", []),
-        inferred_seniority=data.get("inferred_seniority", "unclear")
+        inferred_seniority=data.get("inferred_seniority", "unclear"),
+        suggested_job_roles=data.get("suggested_job_roles", [])
     )

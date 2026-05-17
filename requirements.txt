@@ -1,0 +1,10 @@
+anthropic
+httpx
+pdfplumber
+python-docx
+tenacity
+python-dotenv
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2

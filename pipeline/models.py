@@ -15,6 +15,7 @@ class ExtractedProfile:
     project_descriptions: list[str]  # verbatim or near-verbatim, preserved fully
     education: list[str]
     inferred_seniority: str          # "junior" | "mid" | "senior" | "unclear"
+    suggested_job_roles: list[str] = field(default_factory=list)
 
 @dataclass
 class NormalizedProfile:
@@ -43,7 +44,7 @@ class MatchResult:
 
 @dataclass
 class CVResult:
-    cv_id: str                       # "cv_a" | "cv_b" | "cv_c"
+    cv_id: str
     profile: NormalizedProfile
     top_skills: list[str]            # top 5 from skills_mentioned
     matches: list[MatchResult]       # top 5, sorted descending by score

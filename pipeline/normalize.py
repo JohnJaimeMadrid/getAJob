@@ -1,11 +1,18 @@
+import logging
+import os
 import time
+
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
+
 from pipeline.models import ExtractedProfile, NormalizedProfile
 
-ESCO_BASE = "https://ec.europa.eu/esco/api"
-SCORE_THRESHOLD = 5.0
-REQUEST_DELAY = 0.2   # ESCO rate limit is undocumented; be conservative
+logger = logging.getLogger(__name__)
+
+ESCO_BASE       = os.getenv("ESCO_BASE_URL", "https://ec.europa.eu/esco/api")
+SCORE_THRESHOLD = float(os.getenv("ESCO_SCORE_THRESHOLD", "5.0"))
+REQUEST_DELAY   = float(os.getenv("ESCO_REQUEST_DELAY", "0.2"))
+
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=5))
 def _esco_search(text: str, type_: str) -> list[dict]:
@@ -17,6 +24,7 @@ def _esco_search(text: str, type_: str) -> list[dict]:
     r.raise_for_status()
     return r.json().get("_embedded", {}).get("results", [])
 
+
 def normalize(profile: ExtractedProfile) -> NormalizedProfile:
     skill_uris = []
     fallback_skills = []
@@ -27,8 +35,9 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
         if results and results[0].get("score", 0) >= SCORE_THRESHOLD:
             skill_uris.append(results[0]["uri"])
         else:
+            score = results[0].get("score", 0) if results else "no results"
+            logger.warning("FALLBACK: '%s' (score=%s)", skill, score)
             fallback_skills.append(skill)
-            print(f"  FALLBACK: '{skill}' (score={results[0].get('score', 0) if results else 'no results'})")
 
     occupation_uris = []
     isco_codes = []
@@ -41,7 +50,6 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
             top = results[0]
             occupation_uris.append(top["uri"])
             occupation_labels.append(top["title"])
-            # ISCO code is the last path segment before any dot suffix
             uri_parts = top["uri"].split("/")
             if uri_parts:
                 isco_codes.append(uri_parts[-1].split(".")[0])
