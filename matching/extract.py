@@ -1,5 +1,6 @@
 import json
-import anthropic
+import os
+import google.generativeai as genai
 from matching.models import RawCV, ExtractedProfile
 
 SYSTEM_PROMPT = """
@@ -36,23 +37,19 @@ Field rules:
 No preamble. No explanation. No markdown. Return only the JSON object.
 """.strip()
 
-client = anthropic.Anthropic()
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+model = genai.GenerativeModel("gemini-2.0-flash", system_instruction=SYSTEM_PROMPT)
 
 
 def extract(cv: RawCV) -> ExtractedProfile:
-    response = client.messages.create(
-        model="claude-opus-4-7",
-        max_tokens=1024,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": cv.raw_text}]
-    )
-    text = response.content[0].text.strip()
+    response = model.generate_content(cv.raw_text)
+    text = response.text.strip()
 
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(
-            f"Claude returned invalid JSON for {cv.source_path}: {e}\n{text}"
+            f"Gemini returned invalid JSON for {cv.source_path}: {e}\n{text}"
         )
 
     return ExtractedProfile(
