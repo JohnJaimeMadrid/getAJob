@@ -1,7 +1,7 @@
 import re
 import pdfplumber
 from docx import Document
-from pipeline.models import RawCV
+from matching.models import RawCV
 
 def ingest(path: str) -> RawCV:
     ext = path.rsplit(".", 1)[-1].lower()

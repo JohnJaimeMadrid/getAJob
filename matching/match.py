@@ -4,7 +4,7 @@ import time
 
 import httpx
 
-from pipeline.models import Listing, MatchResult, NormalizedProfile
+from matching.models import Listing, MatchResult, NormalizedProfile
 
 logger = logging.getLogger(__name__)
 

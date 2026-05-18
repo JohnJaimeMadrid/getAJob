@@ -1,6 +1,6 @@
 import json
 import anthropic
-from pipeline.models import RawCV, ExtractedProfile
+from matching.models import RawCV, ExtractedProfile
 
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.

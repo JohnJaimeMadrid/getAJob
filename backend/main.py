@@ -7,19 +7,25 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
-from pipeline.run import run_pipeline
+from matching.run import run_pipeline
 
 logging.basicConfig(level=logging.INFO)
 
 app = FastAPI(title="getAJob")
 
-_BASE_DIR  = os.path.dirname(__file__)
-templates  = Jinja2Templates(directory=os.path.join(_BASE_DIR, "templates"))
+# frontend/ lives at the project root, one level above this file
+_FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
+templates = Jinja2Templates(directory=_FRONTEND_DIR)
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.post("/match")
