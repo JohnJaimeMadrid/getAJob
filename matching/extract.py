@@ -1,6 +1,12 @@
 import json
-import anthropic
-from pipeline.models import RawCV, ExtractedProfile
+import os
+
+import httpx
+
+from matching.models import RawCV, ExtractedProfile
+
+OLLAMA_HOST  = os.getenv("OLLAMA_HOST",  "http://ollama:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
@@ -36,23 +42,29 @@ Field rules:
 No preamble. No explanation. No markdown. Return only the JSON object.
 """.strip()
 
-client = anthropic.Anthropic()
-
 
 def extract(cv: RawCV) -> ExtractedProfile:
-    response = client.messages.create(
-        model="claude-opus-4-7",
-        max_tokens=1024,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": cv.raw_text}]
+    response = httpx.post(
+        f"{OLLAMA_HOST}/api/chat",
+        json={
+            "model":   OLLAMA_MODEL,
+            "format":  "json",
+            "stream":  False,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user",   "content": cv.raw_text},
+            ],
+        },
+        timeout=120,
     )
-    text = response.content[0].text.strip()
+    response.raise_for_status()
+    text = response.json()["message"]["content"].strip()
 
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(
-            f"Claude returned invalid JSON for {cv.source_path}: {e}\n{text}"
+            f"Ollama returned invalid JSON for {cv.source_path}: {e}\n{text}"
         )
 
     return ExtractedProfile(

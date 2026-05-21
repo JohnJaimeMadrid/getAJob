@@ -2,12 +2,12 @@ import logging
 
 from dotenv import load_dotenv
 
-from pipeline.ingest    import ingest
-from pipeline.extract   import extract
-from pipeline.normalize import normalize
-from pipeline.match     import match
-from pipeline.fetch     import fetch_all
-from pipeline.models    import CVResult
+from matching.ingest    import ingest
+from matching.extract   import extract
+from matching.normalize import normalize
+from matching.match     import match
+from matching.fetch     import fetch_all
+from matching.models    import CVResult
 
 load_dotenv()
 

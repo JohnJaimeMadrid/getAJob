@@ -1,0 +1,13 @@
+.git
+*.md
+.env*
+cvs/
+data/
+output/
+docker-compose*.yml
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/

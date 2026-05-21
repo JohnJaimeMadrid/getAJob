@@ -1,6 +1,6 @@
 import os
 import httpx
-from pipeline.models import Listing
+from matching.models import Listing
 
 ADZUNA_COUNTRY = os.getenv("ADZUNA_COUNTRY", "gb")
 
