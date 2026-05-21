@@ -39,6 +39,28 @@
     }
     button:disabled { background: #aaa; cursor: not-allowed; }
     #status { color: #555; font-style: italic; margin-bottom: 16px; min-height: 1.4em; }
+    .processing-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ddd;
+      border-top-color: #1a73e8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .summary-bar {
       background: #fff;
       border: 1px solid #ddd;
@@ -106,6 +128,71 @@
     const status    = document.getElementById('status');
     const results   = document.getElementById('results');
 
+    const POLL_INTERVAL_MS = 4000;
+    const POLL_TIMEOUT_MS  = 5 * 60 * 1000; // 5 minutes
+
+    const STAGES = [
+      'Parsing CV with AI…',
+      'Normalising skills against ESCO taxonomy…',
+      'Fetching live job listings…',
+      'Scoring and ranking matches…',
+    ];
+
+    function showProcessing(elapsed) {
+      const seconds = Math.floor(elapsed / 1000);
+      const stageIndex = Math.min(Math.floor(seconds / 20), STAGES.length - 1);
+      results.innerHTML = `
+        <div class="processing-bar">
+          <div class="spinner"></div>
+          <span>${STAGES[stageIndex]} &nbsp;<span style="color:#aaa">${seconds}s</span></span>
+        </div>`;
+    }
+
+    function renderResults(data) {
+      const p = data.profile;
+      const skillChips = (data.top_skills || [])
+        .map(s => `<span class="skill-chip">${s}</span>`)
+        .join('');
+
+      status.textContent = '';
+      results.innerHTML = `
+        <div class="summary-bar">
+          <strong>Seniority:</strong>${p.inferred_seniority}
+          &nbsp;&nbsp;
+          <strong>Top skills:</strong>${skillChips || '—'}
+          ${p.occupation_labels.length ? `&nbsp;&nbsp;<strong>Roles:</strong>${p.occupation_labels.join(', ')}` : ''}
+        </div>`;
+
+      if (!data.matches || data.matches.length === 0) {
+        results.innerHTML += '<p class="no-results">No matches found. Try a CV with more technical skills listed.</p>';
+        return;
+      }
+
+      results.innerHTML += data.matches.map(m => `
+        <div class="match-card">
+          <div class="match-header">
+            <span class="match-title">
+              ${m.rank}.&nbsp;
+              <a href="${m.listing.url}" target="_blank" rel="noopener">${m.listing.title}</a>
+            </span>
+            <span style="font-size:0.85rem;color:#555">Score: ${(m.score * 100).toFixed(1)}%</span>
+          </div>
+          <div class="match-company">${m.listing.company || 'Company not listed'} &middot; ${m.listing.source}</div>
+          <div class="score-track">
+            <div class="score-fill" style="width:${Math.min(100, Math.round(m.score * 100))}%"></div>
+          </div>
+          <div class="match-meta">
+            Matched: ${m.matched_skills.slice(0, 6).join(', ') || 'none'}
+          </div>
+        </div>`).join('');
+    }
+
+    function showError(msg) {
+      status.className   = 'error';
+      status.textContent = `Error: ${msg}`;
+      results.innerHTML  = '';
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const file = fileInput.files[0];
@@ -113,67 +200,58 @@
 
       submitBtn.disabled = true;
       status.className   = '';
-      status.textContent = 'Analyzing your CV… this takes 30–90 seconds while we fetch live job listings.';
+      status.textContent = 'Uploading…';
       results.innerHTML  = '';
 
       const formData = new FormData();
       formData.append('file', file);
 
+      let jobId = null;
       try {
         const res  = await fetch('/match', { method: 'POST', body: formData });
         const data = await res.json();
-
-        if (!res.ok) {
-          status.className   = 'error';
-          status.textContent = `Error: ${data.detail || res.statusText}`;
-          return;
-        }
-
-        const p = data.profile;
-        const skillChips = (data.top_skills || [])
-          .map(s => `<span class="skill-chip">${s}</span>`)
-          .join('');
-
-        status.textContent = '';
-        results.innerHTML = `
-          <div class="summary-bar">
-            <strong>Seniority:</strong>${p.inferred_seniority}
-            &nbsp;&nbsp;
-            <strong>Top skills:</strong>${skillChips || '—'}
-            ${p.occupation_labels.length ? `&nbsp;&nbsp;<strong>Roles:</strong>${p.occupation_labels.join(', ')}` : ''}
-          </div>
-        `;
-
-        if (!data.matches || data.matches.length === 0) {
-          results.innerHTML += '<p class="no-results">No matches found. Try a CV with more technical skills listed.</p>';
-          return;
-        }
-
-        results.innerHTML += data.matches.map(m => `
-          <div class="match-card">
-            <div class="match-header">
-              <span class="match-title">
-                ${m.rank}.&nbsp;
-                <a href="${m.listing.url}" target="_blank" rel="noopener">${m.listing.title}</a>
-              </span>
-              <span style="font-size:0.85rem;color:#555">Score: ${(m.score * 100).toFixed(1)}%</span>
-            </div>
-            <div class="match-company">${m.listing.company || 'Company not listed'} &middot; ${m.listing.source}</div>
-            <div class="score-track">
-              <div class="score-fill" style="width:${Math.min(100, Math.round(m.score * 100))}%"></div>
-            </div>
-            <div class="match-meta">
-              Matched: ${m.matched_skills.slice(0, 6).join(', ') || 'none'}
-            </div>
-          </div>
-        `).join('');
-
+        if (!res.ok) { showError(data.detail || res.statusText); return; }
+        jobId = data.job_id;
       } catch (err) {
-        status.className   = 'error';
-        status.textContent = `Network error: ${err.message}`;
-      } finally {
+        showError(`Upload failed: ${err.message}`);
         submitBtn.disabled = false;
+        return;
       }
+
+      status.textContent = '';
+      const startTime = Date.now();
+      showProcessing(0);
+
+      const timer = setInterval(async () => {
+        const elapsed = Date.now() - startTime;
+
+        if (elapsed > POLL_TIMEOUT_MS) {
+          clearInterval(timer);
+          showError('Processing timed out. Please try again.');
+          submitBtn.disabled = false;
+          return;
+        }
+
+        showProcessing(elapsed);
+
+        try {
+          const res  = await fetch(`/results/${jobId}`);
+          const data = await res.json();
+
+          if (data.status === 'done') {
+            clearInterval(timer);
+            renderResults(data.result);
+            submitBtn.disabled = false;
+          } else if (data.status === 'error') {
+            clearInterval(timer);
+            showError(data.detail || 'Unknown pipeline error.');
+            submitBtn.disabled = false;
+          }
+          // status === 'processing' → keep polling
+        } catch (err) {
+          // network blip — keep polling, don't abort
+        }
+      }, POLL_INTERVAL_MS);
     });
   </script>
 </body>
