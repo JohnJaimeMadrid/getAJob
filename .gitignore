@@ -1,5 +1,6 @@
 .env
 SETUP.md
+HANDOVER.md
 __pycache__/
 *.pyc
 *.pyo

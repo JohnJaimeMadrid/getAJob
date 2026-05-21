@@ -1,7 +1,12 @@
 import json
 import os
-import google.generativeai as genai
+
+import httpx
+
 from matching.models import RawCV, ExtractedProfile
+
+OLLAMA_HOST  = os.getenv("OLLAMA_HOST",  "http://ollama:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
@@ -37,19 +42,29 @@ Field rules:
 No preamble. No explanation. No markdown. Return only the JSON object.
 """.strip()
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-model = genai.GenerativeModel("gemini-2.0-flash", system_instruction=SYSTEM_PROMPT)
-
 
 def extract(cv: RawCV) -> ExtractedProfile:
-    response = model.generate_content(cv.raw_text)
-    text = response.text.strip()
+    response = httpx.post(
+        f"{OLLAMA_HOST}/api/chat",
+        json={
+            "model":   OLLAMA_MODEL,
+            "format":  "json",
+            "stream":  False,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user",   "content": cv.raw_text},
+            ],
+        },
+        timeout=120,
+    )
+    response.raise_for_status()
+    text = response.json()["message"]["content"].strip()
 
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(
-            f"Gemini returned invalid JSON for {cv.source_path}: {e}\n{text}"
+            f"Ollama returned invalid JSON for {cv.source_path}: {e}\n{text}"
         )
 
     return ExtractedProfile(

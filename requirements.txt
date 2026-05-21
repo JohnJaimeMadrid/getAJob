@@ -1,4 +1,3 @@
-google-generativeai
 httpx
 pdfplumber
 python-docx

@@ -1,0 +1,7 @@
+services:
+  app:
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8080 --reload
+    volumes:
+      - ./matching:/app/matching
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
