@@ -8,7 +8,7 @@ services:
     command: >
       -c "ollama serve &
           until ollama list >/dev/null 2>&1; do sleep 1; done &&
-          ollama pull ${OLLAMA_MODEL:-qwen2.5:7b} &&
+          ollama pull ${OLLAMA_MODEL:-qwen2.5:3b} &&
           wait"
     healthcheck:
       test: ["CMD", "ollama", "list"]
@@ -23,7 +23,7 @@ services:
     env_file: .env
     environment:
       OLLAMA_HOST: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
     ports:
       - "8080:8080"
     depends_on:

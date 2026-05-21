@@ -6,7 +6,7 @@ import httpx
 from matching.models import RawCV, ExtractedProfile
 
 OLLAMA_HOST  = os.getenv("OLLAMA_HOST",  "http://ollama:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
