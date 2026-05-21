@@ -11,7 +11,7 @@ class ExtractedProfile:
     candidate_name: Optional[str]
     raw_titles: list[str]
     years_of_experience: Optional[float]
-    skills_mentioned: list[str]      # Claude-normalized, one term per entry
+    skills_mentioned: list[str]      # one canonical term per entry
     project_descriptions: list[str]  # verbatim or near-verbatim, preserved fully
     education: list[str]
     inferred_seniority: str          # "junior" | "mid" | "senior" | "unclear"
@@ -21,10 +21,15 @@ class ExtractedProfile:
 class NormalizedProfile:
     esco_skill_uris: list[str]
     esco_occupation_uris: list[str]
-    isco_codes: list[str]
-    occupation_labels: list[str]     # human-readable, used for listing search
-    fallback_skills: list[str]       # skills with no confident ESCO match
-    inferred_seniority: str          # passed through from ExtractedProfile
+    isco_unit_group: Optional[int]       # 4-digit ISCO-08, e.g. 2512; None when no match
+    isco_minor_group: Optional[int]      # 3-digit, e.g. 251
+    isco_major_group: Optional[int]      # 1-digit, e.g. 2
+    occupation_labels: list[str]         # human-readable, used for listing search
+    alternative_labels: list[str]        # synonyms from ESCO /resource/occupation
+    essential_skill_uris: list[str]      # from ESCO /resource/occupation hasEssentialSkill
+    fallback_skills: list[str]           # skills with no confident ESCO match
+    inferred_seniority: str              # passed through from ExtractedProfile
+    seniority_level: int                 # 0=unclear 1=junior 2=mid 3=senior
 
 @dataclass
 class Listing:

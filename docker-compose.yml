@@ -9,6 +9,7 @@ services:
       -c "ollama serve &
           until ollama list >/dev/null 2>&1; do sleep 1; done &&
           ollama pull ${OLLAMA_MODEL:-qwen2.5:3b} &&
+          ollama pull nomic-embed-text &&
           wait"
     healthcheck:
       test: ["CMD", "ollama", "list"]
@@ -17,6 +18,22 @@ services:
       retries: 10
       start_period: 300s
 
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_DB: getajob
+      POSTGRES_USER: getajob
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U getajob"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   app:
     build: .
     restart: unless-stopped
@@ -24,10 +41,13 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      DATABASE_URL: postgresql+asyncpg://getajob:${POSTGRES_PASSWORD}@postgres:5432/getajob
     ports:
       - "8080:8080"
     depends_on:
       ollama:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     networks:
       - default
@@ -41,6 +61,7 @@ services:
 
 volumes:
   ollama_data:
+  postgres_data:
 
 networks:
   dokploy-network:

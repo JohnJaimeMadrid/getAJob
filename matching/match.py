@@ -69,7 +69,7 @@ def match(profile: NormalizedProfile, listings: list[Listing]) -> list[MatchResu
 
     logger.info("Resolved %d/%d ESCO skill URIs", len(skill_labels), len(profile.esco_skill_uris))
 
-    occ_terms = [label.lower() for label in profile.occupation_labels]
+    occ_terms = [label.lower() for label in profile.occupation_labels + profile.alternative_labels]
 
     if occ_terms:
         pool = [l for l in listings if any(t in l.title.lower() for t in occ_terms)]
