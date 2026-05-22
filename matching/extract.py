@@ -55,7 +55,7 @@ def extract(cv: RawCV) -> ExtractedProfile:
                 {"role": "user",   "content": cv.raw_text},
             ],
         },
-        timeout=300,
+        timeout=500,
     )
     response.raise_for_status()
     text = response.json()["message"]["content"].strip()
