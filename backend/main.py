@@ -16,9 +16,9 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from backend import db
-from matching.embed     import build_prose_summary_job, embed
+from matching.embed     import build_prose_summary, build_prose_summary_job, embed
 from matching.match     import match_candidates, match_job_postings
-from matching.models    import Listing
+from matching.models    import Listing, NormalizedProfile
 from matching.run       import run_pipeline
 from workers.enrich_skills   import enrich_batch
 from workers.ingest_listings import ingest_listings
@@ -78,7 +78,26 @@ _executor = ThreadPoolExecutor(max_workers=1)
 _PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "600"))
 
 
-# --- Pipeline orchestration helper ---
+# --- Background embed + DB insert (runs after user receives results) ---
+
+async def _embed_and_insert_background(
+    job_id: str,
+    cv_id: str,
+    norm: NormalizedProfile,
+) -> None:
+    try:
+        prose = build_prose_summary(norm)
+        loop = asyncio.get_running_loop()
+        embedding = await loop.run_in_executor(_executor, embed, prose)
+        candidate_id = await db.insert_candidate(db.get_pool(), cv_id, norm, embedding)
+        if job_id in _jobs:
+            _jobs[job_id]["candidate_id"] = candidate_id
+        logger.info("Background embed+insert done: candidate_id=%s", candidate_id)
+    except Exception as e:
+        logger.error("Background embed+insert failed for cv_id=%s: %s", cv_id, e)
+
+
+# --- Hot-path pipeline helper ---
 
 async def _run_pipeline_and_store(
     job_id: str,
@@ -94,7 +113,7 @@ async def _run_pipeline_and_store(
 
         loop = asyncio.get_running_loop()
         try:
-            result, embedding = await asyncio.wait_for(
+            result = await asyncio.wait_for(
                 loop.run_in_executor(_executor, run_pipeline, original_name, tmp_path),
                 timeout=_PIPELINE_TIMEOUT,
             )
@@ -103,15 +122,14 @@ async def _run_pipeline_and_store(
             _jobs[job_id] = {"status": "error", "detail": f"Pipeline timed out after {_PIPELINE_TIMEOUT}s"}
             return
 
-        candidate_id = await db.insert_candidate(
-            db.get_pool(), original_name, result.profile, embedding
+        # Surface results to the user immediately — no waiting for embed.
+        _jobs[job_id] = {"status": "done", "result": asdict(result), "candidate_id": None}
+
+        # Embed + DB insert runs in the background; updates candidate_id when done.
+        asyncio.create_task(
+            _embed_and_insert_background(job_id, original_name, result.profile)
         )
 
-        _jobs[job_id] = {
-            "status": "done",
-            "result": asdict(result),
-            "candidate_id": candidate_id,
-        }
     except ValueError as e:
         _jobs[job_id] = {"status": "error", "detail": str(e)}
     except Exception as e:
