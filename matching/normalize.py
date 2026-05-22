@@ -136,4 +136,8 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
         fallback_skills=fallback_skills,
         inferred_seniority=profile.inferred_seniority,
         seniority_level=SENIORITY_MAP.get(profile.inferred_seniority, 0),
+        skills_mentioned=list(profile.skills_mentioned),
+        suggested_job_roles=list(profile.suggested_job_roles),
+        raw_titles=list(profile.raw_titles),
+        project_descriptions=list(profile.project_descriptions),
     )
