@@ -7,6 +7,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from dataclasses import asdict
+from datetime import datetime, timedelta, timezone
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -40,18 +41,25 @@ _scheduler = AsyncIOScheduler()
 async def lifespan(app: FastAPI):
     await db.connect()
 
-    # Phase 5: enrich candidate skills every 5 minutes
+    now = datetime.now(timezone.utc)
+    # Phase 5: enrich candidate skills every 5 minutes.
+    # Delay first run by 10 min so the server is fully up before ESCO calls begin.
     _scheduler.add_job(
         enrich_batch, "interval", minutes=5,
         args=[db.get_pool()], id="enrich_skills",
+        next_run_time=now + timedelta(minutes=10),
     )
-    # Phase 7: ingest job listings — hourly (covers both Adzuna and RemoteOK)
+    # Phase 7: ingest job listings hourly.
+    # APScheduler interval jobs fire IMMEDIATELY without next_run_time — on a
+    # constrained VPS that causes hundreds of Ollama embedding calls at boot.
+    # Delay first run by 1 hour so startup completes cleanly.
     _scheduler.add_job(
         ingest_listings, "interval", hours=1,
         args=[db.get_pool()], id="ingest_listings",
+        next_run_time=now + timedelta(hours=1),
     )
     _scheduler.start()
-    logger.info("Scheduler started — enrich_skills(5min), ingest_listings(1h)")
+    logger.info("Scheduler started — enrich_skills(10min delay), ingest_listings(1h delay)")
 
     yield
 
@@ -64,8 +72,10 @@ app = FastAPI(title="getAJob", lifespan=lifespan)
 _FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
 _templates    = Jinja2Templates(directory=_FRONTEND_DIR)
 
-# max_workers=2: second request can begin ingest/ESCO while first is in Ollama.
-_executor = ThreadPoolExecutor(max_workers=2)
+# max_workers=1: serialise pipeline work — Ollama runs one request at a time
+# anyway, and concurrent threads compete for the same constrained memory.
+_executor = ThreadPoolExecutor(max_workers=1)
+_PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "600"))
 
 
 # --- Pipeline orchestration helper ---
@@ -83,9 +93,15 @@ async def _run_pipeline_and_store(
             tmp.write(content)
 
         loop = asyncio.get_running_loop()
-        result, embedding = await loop.run_in_executor(
-            _executor, run_pipeline, original_name, tmp_path
-        )
+        try:
+            result, embedding = await asyncio.wait_for(
+                loop.run_in_executor(_executor, run_pipeline, original_name, tmp_path),
+                timeout=_PIPELINE_TIMEOUT,
+            )
+        except asyncio.TimeoutError:
+            logger.error("Pipeline timeout after %ds for %s", _PIPELINE_TIMEOUT, original_name)
+            _jobs[job_id] = {"status": "error", "detail": f"Pipeline timed out after {_PIPELINE_TIMEOUT}s"}
+            return
 
         candidate_id = await db.insert_candidate(
             db.get_pool(), original_name, result.profile, embedding
