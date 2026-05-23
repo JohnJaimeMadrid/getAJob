@@ -8,6 +8,11 @@ from matching.models import RawCV, ExtractedProfile
 OLLAMA_HOST  = os.getenv("OLLAMA_HOST",  "http://ollama:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
+# Set extract timeout to pipeline_timeout - 120s so Ollama always returns before
+# the pipeline-level deadline fires, leaving 120s for normalize/fetch/match.
+_PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "900"))
+_EXTRACT_TIMEOUT  = max(_PIPELINE_TIMEOUT - 120, 300)
+
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
 The CV may use informal language, non-standard sections, or unconventional titles.
@@ -55,7 +60,7 @@ def extract(cv: RawCV) -> ExtractedProfile:
                 {"role": "user",   "content": cv.raw_text},
             ],
         },
-        timeout=400,
+        timeout=_EXTRACT_TIMEOUT,
     )
     response.raise_for_status()
     text = response.json()["message"]["content"].strip()

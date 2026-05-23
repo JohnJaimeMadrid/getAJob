@@ -1,7 +1,9 @@
 import asyncio
 import collections
 import logging
+import multiprocessing
 import os
+import queue as _queue
 import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -36,9 +38,72 @@ _metrics: dict[str, collections.Counter | int | list[float]] = {
 
 _scheduler = AsyncIOScheduler()
 
+# Spawn a fresh interpreter so fork-in-multithreaded-process deadlocks cannot occur.
+# Overhead is ~1-2s per pipeline start — negligible for a 2–15 min workload.
+_mp_ctx = multiprocessing.get_context("spawn")
+
+# Serialises pipeline subprocess starts (one at a time — Ollama can only handle one
+# request concurrently on this constrained VPS anyway).
+_pipeline_sem: asyncio.Semaphore  # initialised after the event loop is running
+
+# ThreadPoolExecutor kept only for the background embed call (short HTTP call, no
+# subprocess needed — embed is fast and doesn't benefit from a kill mechanism).
+_executor = ThreadPoolExecutor(max_workers=1)
+
+_PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "900"))
+
+
+# --- Subprocess worker (module-level so spawn can pickle it) ---
+
+def _pipeline_worker(result_q: "multiprocessing.Queue[tuple]", cv_id: str, path: str) -> None:
+    """Runs run_pipeline() inside a spawned subprocess and ships the result via queue."""
+    try:
+        result = run_pipeline(cv_id, path)
+        result_q.put(("ok", result))
+    except Exception as exc:
+        result_q.put(("err", str(exc)))
+
+
+# --- Background embed + DB insert (runs after user receives results) ---
+
+async def _embed_and_insert_background(
+    job_id: str,
+    cv_id: str,
+    norm: NormalizedProfile,
+) -> None:
+    try:
+        prose = build_prose_summary(norm)
+        loop = asyncio.get_running_loop()
+        embedding = await loop.run_in_executor(_executor, embed, prose)
+        candidate_id = await db.insert_candidate(db.get_pool(), cv_id, norm, embedding)
+        if job_id in _jobs:
+            _jobs[job_id]["candidate_id"] = candidate_id
+        logger.info("Background embed+insert done: candidate_id=%s", candidate_id)
+    except Exception as e:
+        logger.error("Background embed+insert failed for cv_id=%s: %s", cv_id, e)
+
+
+# --- Stale-job cleanup (runs every 30 min inside the event loop) ---
+
+async def _cleanup_jobs() -> None:
+    while True:
+        await asyncio.sleep(1800)
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=2)
+        stale = [
+            k for k, v in list(_jobs.items())
+            if v.get("_ts", datetime.max.replace(tzinfo=timezone.utc)) < cutoff
+        ]
+        for k in stale:
+            _jobs.pop(k, None)
+        if stale:
+            logger.info("Cleaned %d stale jobs from memory", len(stale))
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global _pipeline_sem
+    _pipeline_sem = asyncio.Semaphore(1)
+
     await db.connect()
 
     now = datetime.now(timezone.utc)
@@ -61,6 +126,8 @@ async def lifespan(app: FastAPI):
     _scheduler.start()
     logger.info("Scheduler started — enrich_skills(10min delay), ingest_listings(1h delay)")
 
+    asyncio.create_task(_cleanup_jobs())
+
     yield
 
     _scheduler.shutdown(wait=False)
@@ -72,29 +139,8 @@ app = FastAPI(title="getAJob", lifespan=lifespan)
 _FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
 _templates    = Jinja2Templates(directory=_FRONTEND_DIR)
 
-# max_workers=1: serialise pipeline work — Ollama runs one request at a time
-# anyway, and concurrent threads compete for the same constrained memory.
-_executor = ThreadPoolExecutor(max_workers=1)
-_PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "600"))
-
-
-# --- Background embed + DB insert (runs after user receives results) ---
-
-async def _embed_and_insert_background(
-    job_id: str,
-    cv_id: str,
-    norm: NormalizedProfile,
-) -> None:
-    try:
-        prose = build_prose_summary(norm)
-        loop = asyncio.get_running_loop()
-        embedding = await loop.run_in_executor(_executor, embed, prose)
-        candidate_id = await db.insert_candidate(db.get_pool(), cv_id, norm, embedding)
-        if job_id in _jobs:
-            _jobs[job_id]["candidate_id"] = candidate_id
-        logger.info("Background embed+insert done: candidate_id=%s", candidate_id)
-    except Exception as e:
-        logger.error("Background embed+insert failed for cv_id=%s: %s", cv_id, e)
+# In-memory job store (both legacy /match and new /candidates share it)
+_jobs: dict[str, dict] = {}
 
 
 # --- Hot-path pipeline helper ---
@@ -106,42 +152,80 @@ async def _run_pipeline_and_store(
     content: bytes,
 ) -> None:
     tmp_path = None
+    proc = None
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
             tmp_path = tmp.name
             tmp.write(content)
 
-        loop = asyncio.get_running_loop()
-        try:
-            result = await asyncio.wait_for(
-                loop.run_in_executor(_executor, run_pipeline, original_name, tmp_path),
-                timeout=_PIPELINE_TIMEOUT,
+        result_q: multiprocessing.Queue = _mp_ctx.Queue()
+        proc = _mp_ctx.Process(
+            target=_pipeline_worker,
+            args=(result_q, original_name, tmp_path),
+            daemon=True,
+        )
+
+        async with _pipeline_sem:
+            proc.start()
+            logger.info("Pipeline subprocess started: pid=%s file=%s", proc.pid, original_name)
+
+            loop = asyncio.get_running_loop()
+
+            def _blocking_get() -> tuple:
+                # Blocks in an executor thread for at most _PIPELINE_TIMEOUT seconds.
+                # Using a timeout here (rather than asyncio.wait_for) means this thread
+                # always self-terminates — no executor thread leak on timeout.
+                try:
+                    return result_q.get(timeout=_PIPELINE_TIMEOUT)
+                except _queue.Empty:
+                    return ("__timeout__",)
+
+            outcome = await loop.run_in_executor(None, _blocking_get)
+
+        if outcome[0] == "__timeout__":
+            logger.error(
+                "Pipeline timeout after %ds — killing worker pid=%s",
+                _PIPELINE_TIMEOUT, proc.pid,
             )
-        except asyncio.TimeoutError:
-            logger.error("Pipeline timeout after %ds for %s", _PIPELINE_TIMEOUT, original_name)
-            _jobs[job_id] = {"status": "error", "detail": f"Pipeline timed out after {_PIPELINE_TIMEOUT}s"}
+            proc.kill()
+            proc.join(timeout=5)
+            _jobs[job_id] = {
+                "status": "error",
+                "detail": f"Pipeline timed out after {_PIPELINE_TIMEOUT}s",
+                "_ts": datetime.now(timezone.utc),
+            }
             return
 
-        # Surface results to the user immediately — no waiting for embed.
-        _jobs[job_id] = {"status": "done", "result": asdict(result), "candidate_id": None}
+        if outcome[0] == "err":
+            raise RuntimeError(outcome[1])
+
+        result = outcome[1]
+        _jobs[job_id] = {
+            "status": "done",
+            "result": asdict(result),
+            "candidate_id": None,
+            "_ts": datetime.now(timezone.utc),
+        }
 
         # Embed + DB insert runs in the background; updates candidate_id when done.
         asyncio.create_task(
             _embed_and_insert_background(job_id, original_name, result.profile)
         )
 
-    except ValueError as e:
-        _jobs[job_id] = {"status": "error", "detail": str(e)}
     except Exception as e:
         logger.exception("Pipeline error for %s", original_name)
-        _jobs[job_id] = {"status": "error", "detail": str(e)}
+        _jobs[job_id] = {
+            "status": "error",
+            "detail": str(e),
+            "_ts": datetime.now(timezone.utc),
+        }
     finally:
+        if proc and proc.is_alive():
+            proc.kill()
+        if proc:
+            proc.join(timeout=5)
         if tmp_path and os.path.exists(tmp_path):
             os.unlink(tmp_path)
-
-
-# In-memory job store (both legacy /match and new /candidates share it)
-_jobs: dict[str, dict] = {}
 
 
 # --- Pydantic model for job posting ---
@@ -175,7 +259,7 @@ async def match_cv(file: UploadFile = File(...)):
     suffix       = os.path.splitext(original_name)[-1] or ".txt"
     content      = await file.read()
 
-    _jobs[job_id] = {"status": "processing"}
+    _jobs[job_id] = {"status": "processing", "_ts": datetime.now(timezone.utc)}
     asyncio.create_task(_run_pipeline_and_store(job_id, original_name, suffix, content))
 
     return JSONResponse(content={"job_id": job_id, "status": "processing"})
@@ -197,7 +281,7 @@ async def upload_candidate(file: UploadFile = File(...)):
     suffix        = os.path.splitext(original_name)[-1] or ".txt"
     content       = await file.read()
 
-    _jobs[job_id] = {"status": "processing"}
+    _jobs[job_id] = {"status": "processing", "_ts": datetime.now(timezone.utc)}
     asyncio.create_task(_run_pipeline_and_store(job_id, original_name, suffix, content))
 
     return {"job_id": job_id, "status": "processing"}
