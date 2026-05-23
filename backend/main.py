@@ -3,7 +3,6 @@ import collections
 import logging
 import multiprocessing
 import os
-import queue as _queue
 import tempfile
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -38,30 +37,43 @@ _metrics: dict[str, collections.Counter | int | list[float]] = {
 
 _scheduler = AsyncIOScheduler()
 
-# Spawn a fresh interpreter so fork-in-multithreaded-process deadlocks cannot occur.
-# Overhead is ~1-2s per pipeline start — negligible for a 2–15 min workload.
-_mp_ctx = multiprocessing.get_context("spawn")
+# fork: child inherits already-imported modules — no 5–15s re-import overhead.
+# spawn was safe but added ~10s of Python startup before the first Ollama call.
+# Mitigation: child resets logging immediately (inherited handler mutexes may be
+# locked by the parent's ThreadPoolExecutor thread at fork time).
+_mp_ctx = multiprocessing.get_context("fork")
 
-# Serialises pipeline subprocess starts (one at a time — Ollama can only handle one
-# request concurrently on this constrained VPS anyway).
-_pipeline_sem: asyncio.Semaphore  # initialised after the event loop is running
+# Serialises pipeline subprocess starts (one at a time — Ollama handles one
+# request concurrently on this constrained VPS).
+_pipeline_sem: asyncio.Semaphore  # initialised inside lifespan (needs event loop)
 
-# ThreadPoolExecutor kept only for the background embed call (short HTTP call, no
-# subprocess needed — embed is fast and doesn't benefit from a kill mechanism).
+# ThreadPoolExecutor kept only for the background embed call (short HTTP call;
+# no kill mechanism needed — embed finishes in seconds, not minutes).
 _executor = ThreadPoolExecutor(max_workers=1)
 
 _PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "900"))
 
 
-# --- Subprocess worker (module-level so spawn can pickle it) ---
+# --- Subprocess worker (runs inside forked child) ---
 
-def _pipeline_worker(result_q: "multiprocessing.Queue[tuple]", cv_id: str, path: str) -> None:
-    """Runs run_pipeline() inside a spawned subprocess and ships the result via queue."""
+def _pipeline_worker(
+    child_conn: "multiprocessing.connection.Connection",
+    parent_conn: "multiprocessing.connection.Connection",
+    cv_id: str,
+    path: str,
+) -> None:
+    # Close inherited read-end — child only writes results back.
+    parent_conn.close()
+    # Reset logging: forked threads are dead in child, but their mutexes may
+    # still be in a locked state. force=True replaces all inherited handlers.
+    logging.basicConfig(level=logging.INFO, force=True)
     try:
         result = run_pipeline(cv_id, path)
-        result_q.put(("ok", result))
+        child_conn.send(("ok", result))
     except Exception as exc:
-        result_q.put(("err", str(exc)))
+        child_conn.send(("err", str(exc)))
+    finally:
+        child_conn.close()
 
 
 # --- Background embed + DB insert (runs after user receives results) ---
@@ -107,17 +119,11 @@ async def lifespan(app: FastAPI):
     await db.connect()
 
     now = datetime.now(timezone.utc)
-    # Phase 5: enrich candidate skills every 5 minutes.
-    # Delay first run by 10 min so the server is fully up before ESCO calls begin.
     _scheduler.add_job(
         enrich_batch, "interval", minutes=5,
         args=[db.get_pool()], id="enrich_skills",
         next_run_time=now + timedelta(minutes=10),
     )
-    # Phase 7: ingest job listings hourly.
-    # APScheduler interval jobs fire IMMEDIATELY without next_run_time — on a
-    # constrained VPS that causes hundreds of Ollama embedding calls at boot.
-    # Delay first run by 1 hour so startup completes cleanly.
     _scheduler.add_job(
         ingest_listings, "interval", hours=1,
         args=[db.get_pool()], id="ingest_listings",
@@ -153,34 +159,42 @@ async def _run_pipeline_and_store(
 ) -> None:
     tmp_path = None
     proc = None
+    parent_conn = None
+    child_conn = None
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
             tmp_path = tmp.name
             tmp.write(content)
 
-        result_q: multiprocessing.Queue = _mp_ctx.Queue()
+        # Pipe is the cleanest fork-safe IPC: no threading locks, just OS file
+        # descriptors. parent_conn reads, child_conn writes.
+        parent_conn, child_conn = _mp_ctx.Pipe(duplex=False)
         proc = _mp_ctx.Process(
             target=_pipeline_worker,
-            args=(result_q, original_name, tmp_path),
+            args=(child_conn, parent_conn, original_name, tmp_path),
             daemon=True,
         )
 
         async with _pipeline_sem:
             proc.start()
+            child_conn.close()   # parent keeps only the read end
+            child_conn = None
             logger.info("Pipeline subprocess started: pid=%s file=%s", proc.pid, original_name)
 
             loop = asyncio.get_running_loop()
 
-            def _blocking_get() -> tuple:
-                # Blocks in an executor thread for at most _PIPELINE_TIMEOUT seconds.
-                # Using a timeout here (rather than asyncio.wait_for) means this thread
-                # always self-terminates — no executor thread leak on timeout.
-                try:
-                    return result_q.get(timeout=_PIPELINE_TIMEOUT)
-                except _queue.Empty:
-                    return ("__timeout__",)
+            def _wait_for_result() -> tuple:
+                # Blocks the executor thread for at most _PIPELINE_TIMEOUT seconds.
+                # poll() returns True if data arrives; False on timeout.
+                if parent_conn.poll(_PIPELINE_TIMEOUT):
+                    try:
+                        return parent_conn.recv()
+                    except EOFError:
+                        # Child closed connection without sending (crash/OOM-kill).
+                        return ("__crashed__",)
+                return ("__timeout__",)
 
-            outcome = await loop.run_in_executor(None, _blocking_get)
+            outcome = await loop.run_in_executor(None, _wait_for_result)
 
         if outcome[0] == "__timeout__":
             logger.error(
@@ -195,6 +209,9 @@ async def _run_pipeline_and_store(
                 "_ts": datetime.now(timezone.utc),
             }
             return
+
+        if outcome[0] == "__crashed__":
+            raise RuntimeError("Pipeline subprocess crashed unexpectedly (OOM or signal)")
 
         if outcome[0] == "err":
             raise RuntimeError(outcome[1])
@@ -220,6 +237,16 @@ async def _run_pipeline_and_store(
             "_ts": datetime.now(timezone.utc),
         }
     finally:
+        if child_conn is not None:
+            try:
+                child_conn.close()
+            except Exception:
+                pass
+        if parent_conn is not None:
+            try:
+                parent_conn.close()
+            except Exception:
+                pass
         if proc and proc.is_alive():
             proc.kill()
         if proc:
@@ -254,10 +281,10 @@ async def index(request: Request):
 # Legacy endpoint — kept for existing frontend compatibility
 @app.post("/match")
 async def match_cv(file: UploadFile = File(...)):
-    job_id       = str(uuid.uuid4())
+    job_id        = str(uuid.uuid4())
     original_name = file.filename or "upload.txt"
-    suffix       = os.path.splitext(original_name)[-1] or ".txt"
-    content      = await file.read()
+    suffix        = os.path.splitext(original_name)[-1] or ".txt"
+    content       = await file.read()
 
     _jobs[job_id] = {"status": "processing", "_ts": datetime.now(timezone.utc)}
     asyncio.create_task(_run_pipeline_and_store(job_id, original_name, suffix, content))
@@ -301,7 +328,6 @@ async def post_job(payload: JobPostingRequest):
 
     loop = asyncio.get_running_loop()
 
-    # Blocking: embed + ISCO lookup
     embedding, isco_unit, isco_minor, isco_major, seniority = await loop.run_in_executor(
         _executor, _prepare_job_posting, listing
     )
