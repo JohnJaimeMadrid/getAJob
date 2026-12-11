@@ -30,6 +30,11 @@ class NormalizedProfile:
     fallback_skills: list[str]           # skills with no confident ESCO match
     inferred_seniority: str              # passed through from ExtractedProfile
     seniority_level: int                 # 0=unclear 1=junior 2=mid 3=senior
+    # Pass-throughs from ExtractedProfile — needed for prose embedding and DB storage
+    skills_mentioned: list[str] = field(default_factory=list)
+    suggested_job_roles: list[str] = field(default_factory=list)
+    raw_titles: list[str] = field(default_factory=list)
+    project_descriptions: list[str] = field(default_factory=list)
 
 @dataclass
 class Listing:
@@ -52,4 +57,33 @@ class CVResult:
     cv_id: str
     profile: NormalizedProfile
     top_skills: list[str]            # top 5 from skills_mentioned
-    matches: list[MatchResult]       # top 5, sorted descending by score
+    matches: list[MatchResult]       # top 5, sorted descending by score (legacy)
+
+@dataclass
+class CandidateMatch:
+    candidate_id: str
+    cv_id: str
+    distance: float                  # cosine distance (lower = more similar)
+    similarity: float                # 1 - distance
+    skills_mentioned: list[str]
+    seniority_level: int
+    isco_unit_group: Optional[int]
+    final_score: float               # re-ranked composite score
+
+@dataclass
+class JobPostingMatch:
+    job_posting_id: str
+    title: str
+    company: str
+    url: str
+    distance: float
+    similarity: float
+    seniority_level: int
+    isco_unit_group: Optional[int]
+    final_score: float
+
+@dataclass
+class MatchReport:
+    results: list                    # list[CandidateMatch] or list[JobPostingMatch]
+    fallback_tier: int               # 0=exact unit, 1=minor, 2=major, 3=unranked
+    fallback_label: str              # human-readable tier name

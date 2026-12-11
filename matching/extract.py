@@ -8,6 +8,11 @@ from matching.models import RawCV, ExtractedProfile
 OLLAMA_HOST  = os.getenv("OLLAMA_HOST",  "http://ollama:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
+# Leave 120s of headroom for normalize/fetch/match after extraction completes.
+# Minimum 300s to avoid cutting off slow hardware on short CVs.
+_PIPELINE_TIMEOUT = int(os.getenv("PIPELINE_TIMEOUT_SECONDS", "900"))
+_EXTRACT_TIMEOUT  = max(_PIPELINE_TIMEOUT - 120, 300)
+
 SYSTEM_PROMPT = """
 You are a CV parser. Extract structured data from the raw CV text provided.
 The CV may use informal language, non-standard sections, or unconventional titles.
@@ -44,21 +49,46 @@ No preamble. No explanation. No markdown. Return only the JSON object.
 
 
 def extract(cv: RawCV) -> ExtractedProfile:
-    response = httpx.post(
+    # Use streaming so Ollama detects client disconnect (subprocess kill) after each
+    # token and stops inference immediately, freeing memory on the VPS. With
+    # stream=False Ollama generates the entire response before writing to the socket,
+    # so killing the subprocess leaves Ollama running at full load until it finishes.
+    #
+    # Timeout breakdown: connect/write are short ops; read is per-chunk (each token
+    # must arrive within 60s — generous for even very slow CPU inference). The
+    # subprocess-level kill enforces the overall wall-clock limit.
+    parts: list[str] = []
+    with httpx.stream(
+        "POST",
         f"{OLLAMA_HOST}/api/chat",
         json={
             "model":   OLLAMA_MODEL,
             "format":  "json",
-            "stream":  False,
+            "stream":  True,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user",   "content": cv.raw_text},
             ],
         },
+<<<<<<< HEAD
         timeout=400,
     )
     response.raise_for_status()
     text = response.json()["message"]["content"].strip()
+=======
+        timeout=httpx.Timeout(connect=30.0, read=60.0, write=30.0, pool=30.0),
+    ) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line:
+                continue
+            chunk = json.loads(line)
+            parts.append(chunk.get("message", {}).get("content", ""))
+            if chunk.get("done"):
+                break
+
+    text = "".join(parts).strip()
+>>>>>>> 89f18816b5f0dbebc17e5a8745b262f5ce47cfaf
 
     try:
         data = json.loads(text)

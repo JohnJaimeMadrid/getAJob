@@ -9,12 +9,15 @@ from matching.models import ExtractedProfile, NormalizedProfile
 
 logger = logging.getLogger(__name__)
 
-ESCO_BASE       = os.getenv("ESCO_BASE_URL", "https://ec.europa.eu/esco/api")
-SCORE_THRESHOLD = float(os.getenv("ESCO_SCORE_THRESHOLD", "5.0"))
-REQUEST_DELAY   = float(os.getenv("ESCO_REQUEST_DELAY", "0.2"))
+ESCO_BASE     = os.getenv("ESCO_BASE_URL", "https://ec.europa.eu/esco/api")
+REQUEST_DELAY = float(os.getenv("ESCO_REQUEST_DELAY", "0.2"))
+# Max occupation search terms — the LLM often emits junk in raw_titles that wastes API calls.
+MAX_OCC_INPUTS = int(os.getenv("ESCO_MAX_OCC_INPUTS", "5"))
+
+_SKILL_URI_PREFIX      = "http://data.europa.eu/esco/skill/"
+_OCCUPATION_URI_PREFIX = "http://data.europa.eu/esco/occupation/"
 
 # Module-level cache: avoids re-fetching the same occupation resource across requests.
-# ESCO occupation data is stable — safe to cache for the process lifetime.
 _occupation_cache: dict[str, dict] = {}
 
 SENIORITY_MAP = {"junior": 1, "mid": 2, "senior": 3, "unclear": 0}
@@ -46,27 +49,65 @@ def _esco_resource_occupation(uri: str) -> dict:
     return data
 
 
+def _valid_skill_result(results: list[dict]) -> str | None:
+    """Return the top skill URI if ESCO returned a valid skill entry, else None.
+
+    The ESCO API score field is unreliable (frequently returns 0 even for exact
+    matches since their backend scoring changed). We validate by URI prefix instead:
+    a result whose URI begins with the canonical skill namespace is a genuine match.
+    """
+    if not results:
+        return None
+    top = results[0]
+    uri = top.get("uri", "")
+    if uri.startswith(_SKILL_URI_PREFIX):
+        score = top.get("score", "n/a")
+        logger.debug("SKILL MATCH: '%s' uri=%s score=%s", top.get("title"), uri, score)
+        return uri
+    return None
+
+
+def _valid_occupation_result(results: list[dict]) -> tuple[str, str] | None:
+    """Return (uri, title) if ESCO returned a genuine occupation entry, else None."""
+    if not results:
+        return None
+    top = results[0]
+    uri = top.get("uri", "")
+    if uri.startswith(_OCCUPATION_URI_PREFIX):
+        return uri, top.get("title", "")
+    return None
+
+
 def normalize(profile: ExtractedProfile) -> NormalizedProfile:
-    # --- Skills (unchanged logic) ---
+    # --- Skills ---
     skill_uris: list[str] = []
     fallback_skills: list[str] = []
 
     for skill in profile.skills_mentioned:
         time.sleep(REQUEST_DELAY)
-        results = _esco_search(skill, "skill")
-        if results and results[0].get("score", 0) >= SCORE_THRESHOLD:
-            skill_uris.append(results[0]["uri"])
+        try:
+            results = _esco_search(skill, "skill")
+        except Exception as e:
+            logger.warning("ESCO skill search failed for '%s': %s", skill, e)
+            fallback_skills.append(skill)
+            continue
+
+        uri = _valid_skill_result(results)
+        if uri:
+            skill_uris.append(uri)
         else:
-            score = results[0].get("score", 0) if results else "no results"
-            logger.warning("SKILL FALLBACK: '%s' (score=%s)", skill, score)
+            score = results[0].get("score", "n/a") if results else "no results"
+            logger.warning("SKILL FALLBACK: '%s' (score=%s, uri_prefix_mismatch=%s)",
+                           skill, score, results[0].get("uri", "")[:50] if results else "")
             fallback_skills.append(skill)
 
-    # --- Occupations (fixed) ---
-    # Use suggested_job_roles first — Gemini-inferred terms match ESCO search
-    # better than raw job titles copied verbatim from a CV.
+    # --- Occupations ---
+    # Cap to MAX_OCC_INPUTS — raw_titles from the LLM often includes garbage (skills,
+    # references, phone numbers) that wastes API calls and adds no ISCO signal.
     search_inputs = list(profile.suggested_job_roles) + list(profile.raw_titles)
     seen: set[str] = set()
     unique_inputs = [x for x in search_inputs if not (x in seen or seen.add(x))]
+    unique_inputs = unique_inputs[:MAX_OCC_INPUTS]
 
     occupation_uris: list[str] = []
     isco_ints: list[int] = []
@@ -76,16 +117,22 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
 
     for term in unique_inputs:
         time.sleep(REQUEST_DELAY)
-        results = _esco_search(term, "occupation")
-        if not results or results[0].get("score", 0) < SCORE_THRESHOLD:
-            score = results[0].get("score", 0) if results else "no results"
-            logger.warning("OCC FALLBACK: '%s' (score=%s)", term, score)
+        try:
+            results = _esco_search(term, "occupation")
+        except Exception as e:
+            logger.warning("ESCO occupation search failed for '%s': %s", term, e)
             continue
 
-        top = results[0]
-        uri = top["uri"]
+        match = _valid_occupation_result(results)
+        if not match:
+            score = results[0].get("score", "n/a") if results else "no results"
+            logger.warning("OCC FALLBACK: '%s' (score=%s, uri=%s)",
+                           term, score, results[0].get("uri", "")[:60] if results else "")
+            continue
+
+        uri, title = match
         occupation_uris.append(uri)
-        occupation_labels.append(top["title"])
+        occupation_labels.append(title)
 
         time.sleep(REQUEST_DELAY)
         try:
@@ -94,8 +141,7 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
             logger.warning("Resource fetch failed for %s: %s", uri, e)
             continue
 
-        # Parse ISCO code from iscoGroup.uri
-        # Format: "http://data.europa.eu/esco/isco/C2512" → strip prefix+C → int 2512
+        # Parse ISCO code: "http://data.europa.eu/esco/isco/C2512" → 2512
         isco_uri = resource.get("iscoGroup", {}).get("uri", "")
         if isco_uri:
             segment = isco_uri.rstrip("/").split("/")[-1].lstrip("Cc")
@@ -110,16 +156,16 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
             item["uri"] for item in essential if isinstance(item, dict) and "uri" in item
         )
 
-    # Derive ISCO hierarchy from first valid unit group found
     isco_unit  = isco_ints[0] if isco_ints else None
     isco_minor = isco_unit // 10   if isco_unit is not None else None
     isco_major = isco_unit // 1000 if isco_unit is not None else None
 
     logger.info(
-        "Normalized — ISCO=%s skills=%d/%d occ=%d alt_labels=%d",
+        "Normalized — ISCO=%s skills=%d/%d (fallback=%d) occ=%d alt_labels=%d",
         isco_unit,
         len(skill_uris),
         len(profile.skills_mentioned),
+        len(fallback_skills),
         len(occupation_uris),
         len(alternative_labels),
     )
@@ -136,4 +182,8 @@ def normalize(profile: ExtractedProfile) -> NormalizedProfile:
         fallback_skills=fallback_skills,
         inferred_seniority=profile.inferred_seniority,
         seniority_level=SENIORITY_MAP.get(profile.inferred_seniority, 0),
+        skills_mentioned=list(profile.skills_mentioned),
+        suggested_job_roles=list(profile.suggested_job_roles),
+        raw_titles=list(profile.raw_titles),
+        project_descriptions=list(profile.project_descriptions),
     )

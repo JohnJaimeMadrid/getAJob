@@ -3,8 +3,11 @@ services:
     ports:
       - "5432:5432"
   app:
-    command: uvicorn backend.main:app --host 0.0.0.0 --port 8080 --reload
+    command: sh -c "alembic upgrade head && uvicorn backend.main:app --host 0.0.0.0 --port 8080 --reload"
     volumes:
       - ./matching:/app/matching
       - ./backend:/app/backend
       - ./frontend:/app/frontend
+      - ./workers:/app/workers
+      - ./alembic:/app/alembic
+      - ./alembic.ini:/app/alembic.ini

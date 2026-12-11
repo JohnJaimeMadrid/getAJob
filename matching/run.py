@@ -2,12 +2,12 @@ import logging
 
 from dotenv import load_dotenv
 
-from matching.ingest    import ingest
 from matching.extract   import extract
-from matching.normalize import normalize
-from matching.match     import match
 from matching.fetch     import fetch_all
+from matching.ingest    import ingest
+from matching.match     import match_legacy
 from matching.models    import CVResult
+from matching.normalize import normalize
 
 load_dotenv()
 
@@ -15,27 +15,35 @@ logger = logging.getLogger(__name__)
 
 
 def run_pipeline(cv_id: str, path: str) -> CVResult:
+    """Hot path: ingest → extract → normalize → fetch → match.
+
+    Embed and DB insert are intentionally excluded — on memory-constrained
+    hardware, loading nomic-embed-text while qwen2.5 is still active causes
+    severe swapping. Embedding is deferred to a background async task in
+    backend/main.py so the user gets results as soon as matching is done.
+    """
     logger.info("Processing: %s", cv_id)
 
     raw = ingest(path)
-    logger.info("[1/5] Ingested — %d chars", len(raw.raw_text))
+    logger.info("[1/4] Ingested — %d chars", len(raw.raw_text))
 
     profile = extract(raw)
-    logger.info("[2/5] Extracted — %d skills, seniority=%s, suggested_roles=%s",
+    logger.info("[2/4] Extracted — %d skills, seniority=%s, suggested_roles=%s",
                 len(profile.skills_mentioned), profile.inferred_seniority,
                 profile.suggested_job_roles)
 
     norm = normalize(profile)
-    logger.info("[3/5] Normalized — %d ESCO matches, %d fallback",
-                len(norm.esco_skill_uris), len(norm.fallback_skills))
+    logger.info("[3/4] Normalized — ISCO=%s skills=%d/%d fallback=%d",
+                norm.isco_unit_group,
+                len(norm.esco_skill_uris),
+                len(profile.skills_mentioned),
+                len(norm.fallback_skills))
 
-    search_terms = norm.occupation_labels or profile.suggested_job_roles
-    logger.info("[4/5] Fetching listings for: %s", search_terms)
+    search_terms = norm.occupation_labels or norm.suggested_job_roles
     listings = fetch_all(search_terms)
-    logger.info("      Fetched %d listings", len(listings))
+    logger.info("[4/4] Fetched %d listings, running legacy match", len(listings))
 
-    results = match(norm, listings)
-    logger.info("[5/5] Matched — %d results", len(results))
+    results = match_legacy(norm, listings)
 
     return CVResult(
         cv_id=cv_id,

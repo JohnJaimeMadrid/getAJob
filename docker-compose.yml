@@ -11,12 +11,24 @@ services:
           ollama pull ${OLLAMA_MODEL:-qwen2.5:3b} &&
           ollama pull nomic-embed-text &&
           wait"
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "5m"
+      OLLAMA_NUM_CTX: "2048"
+    mem_limit: 2900m
+    memswap_limit: 2900m
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 30s
       timeout: 10s
       retries: 10
       start_period: 300s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   postgres:
     image: pgvector/pgvector:pg16
@@ -28,11 +40,18 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    mem_limit: 384m
+    memswap_limit: 384m
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U getajob"]
       interval: 10s
       timeout: 5s
       retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   app:
     build: .
@@ -42,6 +61,7 @@ services:
       OLLAMA_HOST: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
       DATABASE_URL: postgresql+asyncpg://getajob:${POSTGRES_PASSWORD}@postgres:5432/getajob
+      PIPELINE_TIMEOUT_SECONDS: "${PIPELINE_TIMEOUT_SECONDS:-900}"
     ports:
       - "8080:8080"
     depends_on:
@@ -52,12 +72,19 @@ services:
     networks:
       - default
       - dokploy-network
+    mem_limit: 768m
+    memswap_limit: 768m
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8080/health')\""]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
 volumes:
   ollama_data:
