@@ -1,2 +1,109 @@
-# getAJob
-A private API - That normalizes job market data, using multiple open sources - EU API ; Kaggle datasets -
+# getAJob — CV-to-Job Matching with a Self-Hosted LLM and Vector Search
+
+getAJob reads a CV, turns it into a structured profile with a locally hosted LLM, normalizes the skills against the EU **ESCO** taxonomy and returns the five best-matching live job listings. Candidates and job postings are also embedded and stored in **PostgreSQL + pgvector**, so the service can match in both directions: CV → jobs and job posting → candidates.
+
+The whole stack runs on a small VPS (3.8 GB RAM) with Docker Compose and is deployed with Dokploy.
+
+## Architecture
+
+```
+ CV upload (PDF / DOCX / TXT)
+        │
+        ▼
+ FastAPI  ──►  async job queue  (POST /match → job_id, GET /results/{job_id})
+        │
+        ▼
+ Pipeline (matching/)
+   1. ingest     – pdfplumber / python-docx → raw text
+   2. extract    – Ollama (qwen2.5:3b), JSON mode → skills, titles, seniority, suggested roles
+   3. normalize  – ESCO REST API → canonical skill & occupation URIs
+   4. fetch      – RemoteOK + Adzuna APIs → live listings (deduplicated)
+   5. match      – skill overlap + seniority penalty → top 5
+        │
+        └──► background: embed profile (nomic-embed-text, 768 dims) → pgvector
+
+ Scheduled workers (APScheduler)
+   • enrich_skills    every 5 min – resolves missing ESCO skill URIs in batches
+   • ingest_listings  every 1 h   – fetches listings, maps them to ISCO groups, embeds them
+
+ Semantic matching (pgvector)
+   • HNSW indexes (cosine distance) on candidates and job_postings
+   • Tiered search: same ISCO unit group → minor group → major group → unranked,
+     filtered to ±1 seniority level
+   • Re-ranking: similarity + 0.1 · skill overlap − 0.05 · seniority gap
+```
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| API | Python 3.11, FastAPI, Uvicorn |
+| LLM | Ollama with `qwen2.5:3b` (JSON mode, streaming) – earlier versions used Gemini 2.0 Flash |
+| Embeddings | `nomic-embed-text` via Ollama |
+| Database | PostgreSQL 16 + pgvector (HNSW), asyncpg, Alembic migrations |
+| Background jobs | asyncio tasks, APScheduler |
+| External data | ESCO API, RemoteOK API, Adzuna API |
+| Infrastructure | Docker Compose (Ollama, Postgres, app), health checks, memory limits, Dokploy + Traefik |
+
+## API
+
+| Method | Route | Description |
+|---|---|---|
+| `GET` | `/health` | Health check |
+| `GET` | `/` | Upload page |
+| `POST` | `/match` | Upload a CV, returns a `job_id` |
+| `GET` | `/results/{job_id}` | Poll status and results |
+| `POST` | `/candidates` | Upload a CV and store the candidate |
+| `POST` | `/job_postings` | Post a job and get matching candidates |
+
+## Running locally
+
+1. Create a `.env` file in the project root:
+
+   ```env
+   POSTGRES_PASSWORD=change-me
+   ADZUNA_APP_ID=your-app-id        # free at developer.adzuna.com
+   ADZUNA_APP_KEY=your-app-key
+   ADZUNA_COUNTRY=de                # optional, default: gb
+   ```
+
+2. The compose file attaches the app to Dokploy's external network. Locally, create it once:
+
+   ```bash
+   docker network create dokploy-network
+   ```
+
+3. Start the stack (the first start pulls the Ollama models and can take a few minutes):
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Open <http://localhost:8080>.
+
+Optional variables: `OLLAMA_MODEL`, `EMBED_MODEL`, `PIPELINE_TIMEOUT_SECONDS`, `ESCO_SCORE_THRESHOLD`, `ESCO_SKILL_SCORE_THRESHOLD`, `ESCO_REQUEST_DELAY`.
+
+## Design decisions
+
+- **Self-hosted LLM instead of a paid API.** Extraction moved from the Anthropic SDK to Gemini 2.0 Flash and then to Ollama, so the service runs without API costs or external data sharing.
+- **Built for a 3.8 GB server.** A small model, one pipeline at a time (semaphore), streamed LLM responses so a cancelled job frees memory right away, and memory limits per container.
+- **Fast response first, embeddings later.** The user gets results as soon as the classic matching finishes; embedding and storing the profile happen in the background.
+- **ESCO as the shared vocabulary.** Skills from CVs and from job postings are mapped to the same taxonomy, so different wordings of the same skill can still be matched.
+
+## Project structure
+
+```
+matching/   pipeline: ingest, extract, normalize, fetch, match, embed
+backend/    FastAPI app, job queue, scheduler, database pool
+workers/    scheduled ESCO enrichment and listing ingestion
+alembic/    schema migrations (tables, pgvector, HNSW indexes)
+frontend/   upload page and result cards
+```
+
+## Status
+
+Course project (Universidad de Manizales, 2026), developed individually with Claude Code.
+
+## License
+
+MIT
