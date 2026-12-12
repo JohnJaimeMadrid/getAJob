@@ -102,7 +102,7 @@ frontend/   upload page and result cards
 
 ## Status
 
-Course project (Universidad de Manizales, 2026), developed individually with Claude Code.
+Course project (Universidad de Manizales, 2026), developed individually assisted by Claude Code.
 
 ## License
 
