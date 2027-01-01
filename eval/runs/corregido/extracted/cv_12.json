@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "candidate_name": "Victor Almeida",
+    "raw_titles": [
+      "Senior Product Manager",
+      "Product Manager"
+    ],
+    "years_of_experience": 9,
+    "skills_mentioned": [
+      "product roadmap",
+      "Jira",
+      "user research",
+      "A/B testing"
+    ],
+    "project_descriptions": [
+      "Owned the product roadmap for a learning app.",
+      "Planned user research and A/B testing.",
+      "Organized work of two teams in Jira."
+    ],
+    "education": null,
+    "inferred_seniority": "senior",
+    "suggested_job_roles": [
+      "Senior Product Manager",
+      "Product Manager"
+    ]
+  },
+  "error": null,
+  "seconds": 14.34
+}

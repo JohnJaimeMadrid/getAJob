@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "candidate_name": "Tomas Vidal",
+    "raw_titles": [
+      "Python Backend Developer"
+    ],
+    "years_of_experience": 4,
+    "skills_mentioned": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Git"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "backend developer",
+      "Python backend developer",
+      "FastAPI developer"
+    ]
+  },
+  "error": null,
+  "seconds": 10.57
+}

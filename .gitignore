@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 *.pyo
 Claude outputs/
+# Listing embeddings: large and rebuilt by the benchmark
+eval/runs/listings_*.json

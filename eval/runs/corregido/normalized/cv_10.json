@@ -1,0 +1,88 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/6a12273a-d498-4b09-a235-365ce7474496",
+    "http://data.europa.eu/esco/skill/b0560439-14eb-41d1-aa53-1938efc24123"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/356227b9-2263-4dbd-81e9-7dfc6d3f3af7",
+    "http://data.europa.eu/esco/occupation/a74f6c51-37e5-423e-aa5b-044e98663027",
+    "http://data.europa.eu/esco/occupation/3d2637f9-e56a-4769-b3a9-e413f95c20db",
+    "http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "online marketer",
+    "web content manager",
+    "import export specialist in beverages",
+    "marketeer"
+  ],
+  "alternative_labels": [
+    "e-commerce marketer",
+    "assistant online marketer",
+    "online marketing specialist",
+    "trainee online marketer",
+    "social media marketing coordinator",
+    "digital marketer",
+    "social media marketing specialist",
+    "internet marketing specialist",
+    "internet marketer",
+    "senior online marketer",
+    "graduate online marketer",
+    "online sales channel marketer",
+    "e-commerce marketing specialist",
+    "web content specialist",
+    "digital content",
+    "web content curatorspecialist",
+    "web content administrators",
+    "content curator",
+    "content specialist",
+    "graduate export specialist in beverages",
+    "assistant import specialist in beverages",
+    "trainee import specialist in beverages",
+    "assistant import export specialist in beverages",
+    "senior import export specialist in beverages",
+    "graduate import export specialist in beverages",
+    "senior export specialist in beverages",
+    "graduate import specialist in beverages",
+    "assistant export specialist in beverages",
+    "international trade compliance specialist in beverages",
+    "trainee import export specialist in beverages",
+    "senior import specialist in beverages",
+    "customs compliance specialist in beverages",
+    "trainee export specialist in beverages",
+    "marketeer",
+    "marketing campaign planner",
+    "marketing specialist",
+    "air transport marketer",
+    "strategic marketing consultant",
+    "digital marketing strategist",
+    "sales and marketing consultant",
+    "marketing advisor",
+    "marketing adviser",
+    "marketing analyst"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "SEO"
+  ],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "SEO",
+    "Google Analytics",
+    "Google Ads",
+    "Content marketing"
+  ],
+  "suggested_job_roles": [
+    "digital marketer",
+    "content manager",
+    "google ads specialist"
+  ],
+  "raw_titles": [
+    "Digital Marketing Specialist",
+    "Digital Marketing Specialist, Brightside Travel"
+  ],
+  "project_descriptions": []
+}

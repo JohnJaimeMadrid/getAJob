@@ -81,7 +81,7 @@ The whole stack runs on a small VPS (3.8 GB RAM) with Docker Compose and is depl
 
 4. Open <http://localhost:8080>.
 
-Optional variables: `OLLAMA_MODEL`, `EMBED_MODEL`, `PIPELINE_TIMEOUT_SECONDS`, `ESCO_SCORE_THRESHOLD`, `ESCO_SKILL_SCORE_THRESHOLD`, `ESCO_REQUEST_DELAY`.
+Optional variables: `OLLAMA_MODEL`, `EMBED_MODEL`, `PIPELINE_TIMEOUT_SECONDS`, `ESCO_SKILL_SCORE_THRESHOLD`, `ESCO_REQUEST_DELAY`.
 
 ## Design decisions
 
@@ -89,6 +89,12 @@ Optional variables: `OLLAMA_MODEL`, `EMBED_MODEL`, `PIPELINE_TIMEOUT_SECONDS`, `
 - **Built for a 3.8 GB server.** A small model, one pipeline at a time (semaphore), streamed LLM responses so a cancelled job frees memory right away, and memory limits per container.
 - **Fast response first, embeddings later.** The user gets results as soon as the classic matching finishes; embedding and storing the profile happen in the background.
 - **ESCO as the shared vocabulary.** Skills from CVs and from job postings are mapped to the same taxonomy, so different wordings of the same skill can still be matched.
+
+## Evaluation
+
+`scripts/benchmark.py` compares keyword matching and vector search on 16 short fictional CVs and a fixed set of 159 stored listings. It measures extraction quality, precision@5 and latency.
+
+On this corpus, vector search achieved **Precision@5 = 0.71** versus **0.14** for keyword matching (difference +0.57, 95 % bootstrap CI +0.42 to +0.72). Keyword search returned no results at all for 9 of 16 CVs. A second run with the seniority and ISCO fixes applied produced identical scores, because the ESCO API returned no usable ISCO groups for these listings, so the ISCO filter never activated. Recall is unknown: only the returned listings were judged, by one person, blind to which method produced each result.
 
 ## Project structure
 
@@ -98,6 +104,9 @@ backend/    FastAPI app, job queue, scheduler, database pool
 workers/    scheduled ESCO enrichment and listing ingestion
 alembic/    schema migrations (tables, pgvector, HNSW indexes)
 frontend/   upload page and result cards
+scripts/    benchmark for the two matching methods
+eval/       test CVs, expected values, hand-made labels and reports
+tests/      fast tests without database, Ollama or network
 ```
 
 ## Status

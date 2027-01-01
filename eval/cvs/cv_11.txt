@@ -1,0 +1,13 @@
+Hannah Price
+Sales Development Representative
+
+SUMMARY
+Sales representative with 1 year of experience in software sales.
+
+EXPERIENCE
+Sales Development Representative, CloudDesk (1 year)
+- Booked meetings through cold calling and email.
+- Did lead generation and tracked it in Salesforce.
+
+SKILLS
+Salesforce, Cold calling, Lead generation

@@ -1,0 +1,13 @@
+Chloe Bennett
+Finance Data Analyst
+
+SUMMARY
+Data analyst with 5 years of experience in finance teams.
+
+EXPERIENCE
+Finance Data Analyst, Oakmere Insurance (5 years)
+- Prepared monthly financial reporting with SQL and Excel.
+- Built Tableau dashboards for budget and cost control.
+
+SKILLS
+SQL, Excel, Tableau, Financial reporting

@@ -1,0 +1,27 @@
+{
+  "profile": {
+    "candidate_name": "Mei Tanaka",
+    "raw_titles": [
+      "Machine Learning Engineer",
+      "Machine Learning Engineer, Kumo Vision"
+    ],
+    "years_of_experience": 3,
+    "skills_mentioned": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "SQL",
+      "Docker"
+    ],
+    "project_descriptions": [],
+    "education": [],
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "Machine Learning Engineer",
+      "Python engineer",
+      "data scientist"
+    ]
+  },
+  "error": null,
+  "seconds": 10.99
+}

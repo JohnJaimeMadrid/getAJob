@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "candidate_name": "Chloe Bennett",
+    "raw_titles": [
+      "Finance Data Analyst",
+      "Finance Data Analyst, Oakmere Insurance"
+    ],
+    "years_of_experience": 5,
+    "skills_mentioned": [
+      "SQL",
+      "Excel",
+      "Tableau",
+      "Financial reporting"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "data analyst",
+      "financial analyst"
+    ]
+  },
+  "error": null,
+  "seconds": 9.05
+}

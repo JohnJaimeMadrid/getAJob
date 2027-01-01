@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import os
+import re
 import time
 from typing import Optional
 
@@ -11,15 +12,15 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 from matching.embed  import build_prose_summary_job, embed
 from matching.fetch  import fetch_all
 from matching.models import Listing
+from matching.normalize import _valid_occupation_result
 
 logger = logging.getLogger(__name__)
 
 ESCO_BASE       = os.getenv("ESCO_BASE_URL", "https://ec.europa.eu/esco/api")
-SCORE_THRESHOLD = float(os.getenv("ESCO_SCORE_THRESHOLD", "5.0"))
 REQUEST_DELAY   = float(os.getenv("ESCO_REQUEST_DELAY", "0.2"))
 
 SENIORITY_TERMS = {
-    1: ["junior", "entry", "graduate", "intern", "trainee"],
+    1: ["junior", "entry", "graduate", "intern", "internship", "trainee"],
     3: ["senior", "lead", "principal", "staff", "director"],
 }
 
@@ -27,7 +28,8 @@ SENIORITY_TERMS = {
 def _infer_seniority(title: str) -> int:
     t = title.lower()
     for level, terms in SENIORITY_TERMS.items():
-        if any(term in t for term in terms):
+        # Whole words only: "International" is not an internship.
+        if re.search(rf"\b({'|'.join(terms)})\b", t):
             return level
     return 2  # default mid
 
@@ -58,9 +60,11 @@ def _lookup_isco(title: str) -> tuple[Optional[int], Optional[int], Optional[int
     try:
         time.sleep(REQUEST_DELAY)
         results = _esco_search_occupation(title)
-        if not results or results[0].get("score", 0) < SCORE_THRESHOLD:
+        # Same check as for CVs: the ESCO score is often 0 even for exact matches.
+        match = _valid_occupation_result(results)
+        if match is None:
             return None, None, None
-        uri = results[0]["uri"]
+        uri, _ = match
         time.sleep(REQUEST_DELAY)
         resource = _esco_resource_occupation(uri)
         isco_uri = resource.get("iscoGroup", {}).get("uri", "")

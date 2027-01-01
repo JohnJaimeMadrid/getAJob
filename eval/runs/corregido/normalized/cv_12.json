@@ -1,0 +1,70 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77",
+    "http://data.europa.eu/esco/skill/a4c2aa71-086f-4a46-b481-2619673c9dfe",
+    "http://data.europa.eu/esco/skill/85f46538-ae70-498a-bfbc-b8ddafe96c7d"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/e5a63940-57d3-4065-8713-74b4e2c93063",
+    "http://data.europa.eu/esco/occupation/9f508305-80ce-4111-8722-f2c9b4a44890"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "product and services manager",
+    "product manager"
+  ],
+  "alternative_labels": [
+    "marketing catalogue manager",
+    "senior product and services manager manager",
+    "customer product and services manager manager",
+    "senior e-catalogue manager",
+    "marketing e-catalogue manager",
+    "trainee e-catalogue manager",
+    "graduate e-catalogue manager",
+    "customer e-catalogue manager",
+    "assistant e-catalogue manager",
+    "catalogue manager",
+    "trainee product and services manager manager",
+    "sales catalogue manager",
+    "online catalogue manager",
+    "e-catalogue manager",
+    "sales e-catalogue manager",
+    "product catalogue manager",
+    "graduate product and services manager manager",
+    "assistant product and services manager manager",
+    "online e-catalogue manager",
+    "product marketing manager",
+    "product developer",
+    "product design engineer",
+    "research and development manager",
+    "product development manager",
+    "sports product engineer"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "Jira"
+  ],
+  "inferred_seniority": "senior",
+  "seniority_level": 3,
+  "skills_mentioned": [
+    "product roadmap",
+    "Jira",
+    "user research",
+    "A/B testing"
+  ],
+  "suggested_job_roles": [
+    "Senior Product Manager",
+    "Product Manager"
+  ],
+  "raw_titles": [
+    "Senior Product Manager",
+    "Product Manager"
+  ],
+  "project_descriptions": [
+    "Owned the product roadmap for a learning app.",
+    "Planned user research and A/B testing.",
+    "Organized work of two teams in Jira."
+  ]
+}

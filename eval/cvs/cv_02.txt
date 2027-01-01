@@ -1,0 +1,14 @@
+Tomas Vidal
+Python Backend Developer
+
+SUMMARY
+Backend developer with 4 years of experience.
+
+EXPERIENCE
+Python Backend Developer, Northline Logistics (4 years)
+- Built REST APIs with Python and FastAPI.
+- Designed PostgreSQL tables and tuned slow queries.
+- Packaged services with Docker and used Git daily.
+
+SKILLS
+Python, FastAPI, PostgreSQL, Docker, Git

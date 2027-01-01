@@ -1,0 +1,14 @@
+Sofia Lindgren
+Senior Full Stack Developer
+
+SUMMARY
+Senior full stack developer with 10 years of experience.
+
+EXPERIENCE
+Senior Full Stack Developer, Harbor Health (6 years)
+- Led the rebuild of a patient portal with TypeScript, React and Node.js.
+- Designed the PostgreSQL model and deployed on AWS.
+Web Developer, Studio Nine (4 years)
+
+SKILLS
+TypeScript, React, Node.js, PostgreSQL, AWS

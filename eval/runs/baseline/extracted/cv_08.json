@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "candidate_name": "Pawel Nowak",
+    "raw_titles": [
+      ".NET Developer",
+      ".NET Developer, Baltic Software"
+    ],
+    "years_of_experience": 5,
+    "skills_mentioned": [
+      "C#",
+      ".NET",
+      "SQL Server",
+      "Azure"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      ".NET developer",
+      "ASP.NET developer",
+      "full-stack .NET engineer"
+    ]
+  },
+  "error": null,
+  "seconds": 10.13
+}

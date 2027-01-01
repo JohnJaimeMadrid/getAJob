@@ -1,0 +1,68 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+    "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+    "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+    "http://data.europa.eu/esco/skill/ca49f512-4434-49c1-8f49-9a078b60d2fe",
+    "http://data.europa.eu/esco/skill/9d2e926f-53d9-41f5-98f3-19dfaa687f3f"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+    "http://data.europa.eu/esco/occupation/d051a141-92cd-4800-b0ee-6c8c31ea5838"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "web developer",
+    "property developer",
+    "crane technician"
+  ],
+  "alternative_labels": [
+    "web programmer",
+    "web application developer",
+    "web engineer",
+    "web developers",
+    "web specialist",
+    "commercial developer",
+    "housing developer",
+    "speculative property developer",
+    "office developer",
+    "speculative developer",
+    "developer of real estate",
+    "property developers",
+    "land developer",
+    "speculative builder",
+    "domestic property developer",
+    "house developer",
+    "office property developer",
+    "commercial property developer",
+    "real estate developer"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "junior",
+  "seniority_level": 1,
+  "skills_mentioned": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Git"
+  ],
+  "suggested_job_roles": [
+    "Junior Web Developer",
+    "React Developer",
+    "Web Developer Intern"
+  ],
+  "raw_titles": [
+    "Junior Web Developer",
+    "Web Development Intern, Pixel Harbor"
+  ],
+  "project_descriptions": [
+    "Built landing pages with HTML, CSS and JavaScript.",
+    "Added small features to a React app.",
+    "Recipe website with React and a public API, versioned with Git."
+  ]
+}

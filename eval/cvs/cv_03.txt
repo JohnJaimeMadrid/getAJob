@@ -1,0 +1,14 @@
+Ingrid Solberg
+Senior Go Engineer
+
+SUMMARY
+Senior engineer with 9 years of experience in distributed systems.
+
+EXPERIENCE
+Senior Software Engineer, Fjord Payments (5 years)
+- Led a team of four building payment services in Go and gRPC.
+- Ran services on Kubernetes with Docker and PostgreSQL.
+Software Engineer, Tern Labs (4 years)
+
+SKILLS
+Go, Kubernetes, gRPC, PostgreSQL, Docker

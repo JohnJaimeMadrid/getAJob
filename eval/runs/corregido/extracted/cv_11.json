@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "candidate_name": "Hannah Price",
+    "raw_titles": [
+      "Sales Development Representative",
+      "Sales Development Representative, CloudDesk"
+    ],
+    "years_of_experience": 1,
+    "skills_mentioned": [
+      "Salesforce",
+      "Cold calling",
+      "Lead generation"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "junior",
+    "suggested_job_roles": [
+      "sales development representative",
+      "cold caller",
+      "lead generator"
+    ]
+  },
+  "error": null,
+  "seconds": 11.12
+}

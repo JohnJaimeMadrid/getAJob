@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "candidate_name": "Oliver Grant",
+    "raw_titles": [
+      "Business Analyst",
+      "Business Analyst, Civic Systems"
+    ],
+    "years_of_experience": 5,
+    "skills_mentioned": [
+      "requirements analysis",
+      "SQL",
+      "Excel",
+      "process modelling"
+    ],
+    "project_descriptions": [],
+    "education": [],
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "business analyst",
+      "SQL developer",
+      "data analyst"
+    ]
+  },
+  "error": null,
+  "seconds": 9.74
+}

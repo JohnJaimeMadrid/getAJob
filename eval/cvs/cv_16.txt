@@ -1,0 +1,14 @@
+Oliver Grant
+Business Analyst
+
+SUMMARY
+Business analyst with 5 years of experience.
+
+EXPERIENCE
+Business Analyst, Civic Systems (5 years)
+- Did requirements analysis with public sector clients.
+- Documented workflows with process modelling.
+- Checked data with SQL and Excel.
+
+SKILLS
+Requirements analysis, SQL, Excel, Process modelling

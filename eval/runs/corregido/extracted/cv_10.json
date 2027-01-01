@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "candidate_name": "Daniel Reyes",
+    "raw_titles": [
+      "Digital Marketing Specialist",
+      "Digital Marketing Specialist, Brightside Travel"
+    ],
+    "years_of_experience": 4,
+    "skills_mentioned": [
+      "SEO",
+      "Google Analytics",
+      "Google Ads",
+      "Content marketing"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "digital marketer",
+      "content manager",
+      "google ads specialist"
+    ]
+  },
+  "error": null,
+  "seconds": 16.81
+}

@@ -1,0 +1,74 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/16132f2b-cf61-4c53-ae8d-9023a8bab90b",
+    "http://data.europa.eu/esco/skill/b552832c-ad26-4901-b76c-232a53c74aba"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/14031d4a-6e99-442f-b4fe-18262b6432b2",
+    "http://data.europa.eu/esco/occupation/2f7f5c84-b9b3-41ea-aa5f-5997d0873141",
+    "http://data.europa.eu/esco/occupation/b76178c0-a03a-4793-b079-1e61e636c521"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "commercial sales representative",
+    "bingo caller",
+    "business developer"
+  ],
+  "alternative_labels": [
+    "field sales representative",
+    "technical and commercial sales executive",
+    "field sales executive",
+    "sales and marketing consultant",
+    "business development representative",
+    "technical and commercial sales representative",
+    "field sales consultant",
+    "commercial sales consultant",
+    "sales executive",
+    "sales consultant",
+    "commercial salesman",
+    "sales and marketing executive",
+    "technical and commercial sales consultant",
+    "sales representative",
+    "territory manager",
+    "commercial salesperson",
+    "commercial sales executive",
+    "commercial saleswoman",
+    "bingo assistant",
+    "main stage caller",
+    "bingo main stage caller",
+    "main caller",
+    "bingo agent",
+    "bingo spotter",
+    "bingo attendant",
+    "bingo main caller",
+    "bingo runner",
+    "bingo cashier",
+    "business developers",
+    "business development executive",
+    "business development strategist",
+    "business continuity analyst"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "Salesforce"
+  ],
+  "inferred_seniority": "junior",
+  "seniority_level": 1,
+  "skills_mentioned": [
+    "Salesforce",
+    "Cold calling",
+    "Lead generation"
+  ],
+  "suggested_job_roles": [
+    "sales development representative",
+    "cold caller",
+    "lead generator"
+  ],
+  "raw_titles": [
+    "Sales Development Representative",
+    "Sales Development Representative, CloudDesk"
+  ],
+  "project_descriptions": []
+}

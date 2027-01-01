@@ -1,0 +1,109 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/ab89ad86-1098-44bb-9465-05af5624557c",
+    "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/1209b85e-80f1-490f-a7e1-6ad220bb956d",
+    "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+    "http://data.europa.eu/esco/occupation/57ac359a-ae52-4aea-bc9c-93af7efa502e",
+    "http://data.europa.eu/esco/occupation/62d3f108-ade2-44b5-beeb-d63d0b21268f",
+    "http://data.europa.eu/esco/occupation/30c0943c-caa1-411d-b273-26f475971273"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "footwear product developer",
+    "instrumentation engineer",
+    "pipeline engineer",
+    "mineral processing engineer",
+    "quality engineer"
+  ],
+  "alternative_labels": [
+    "footwear product engineer",
+    "senior product developer footwear",
+    "footwear product designer & developer",
+    "footwear product designer and developer",
+    "footwear product technologist",
+    "product developer, footwear",
+    "footwear product development engineer",
+    "footwear technologist",
+    "measurement engineer",
+    "instrumentation engineering consultant",
+    "instrumentation engineer technology engineering expert",
+    "instrumentation engineer technology engineer",
+    "mine instrumentation engineer",
+    "instrumentation engineering adviser",
+    "autonomy engineer",
+    "supervisory control and data acquisition engineer",
+    "instrumentation engineer technology engineering specialist",
+    "instrument engineer",
+    "instrumentation engineer technology engineering adviser",
+    "instrumentation engineer technology engineering consultant",
+    "control and instrumentation engineer",
+    "instrumentation engineering expert",
+    "C&I engineer",
+    "instrumentation engineering specialist",
+    "main line station technician",
+    "pipeline integrity engineer",
+    "offshore pipeline engineer",
+    "main line station engineer",
+    "pipeline field technician",
+    "subsea pipeline engineer",
+    "pipeline field engineer",
+    "pipeline engineering technician",
+    "surface manager",
+    "senior mineralogist",
+    "mineral engineer",
+    "senior metallurgist",
+    "senior processing engineer",
+    "mineral processing engineers",
+    "materials expert",
+    "quality control inspector",
+    "software quality assurance engineer",
+    "product inspector",
+    "QA engineer",
+    "quality inspector",
+    "product quality monitor",
+    "junior quality engineer",
+    "supplier quality engineer",
+    "quality assurance engineer",
+    "QA inspector",
+    "senior quality engineer",
+    "quality systems engineer",
+    "software quality engineer",
+    "customer quality engineer",
+    "QS inspector",
+    "quality assurance inspector"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "Kubernetes",
+    "gRPC",
+    "Docker"
+  ],
+  "inferred_seniority": "senior",
+  "seniority_level": 3,
+  "skills_mentioned": [
+    "Go",
+    "Kubernetes",
+    "gRPC",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "suggested_job_roles": [
+    "Senior Go Developer",
+    "Kubernetes Engineer",
+    "Go Backend Engineer"
+  ],
+  "raw_titles": [
+    "Senior Go Engineer",
+    "Senior Software Engineer, Fjord Payments",
+    "Software Engineer, Tern Labs"
+  ],
+  "project_descriptions": [
+    "Led a team of four building payment services in Go and gRPC.",
+    "Ran services on Kubernetes with Docker and PostgreSQL."
+  ]
+}

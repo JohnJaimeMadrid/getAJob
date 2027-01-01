@@ -1,0 +1,69 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
+    "http://data.europa.eu/esco/skill/e5d1f825-60ed-4bdd-872a-e748c387f777",
+    "http://data.europa.eu/esco/skill/3cd569a2-4f88-4c1e-9995-8dce8c5e51a7",
+    "http://data.europa.eu/esco/skill/03cf7836-708c-4d43-94ed-3d8beb170655"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+    "http://data.europa.eu/esco/occupation/b7744a45-a4ce-4037-b679-3d2377e17f31"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "web developer",
+    "user interface developer",
+    "supermarket manager"
+  ],
+  "alternative_labels": [
+    "web programmer",
+    "web application developer",
+    "web engineer",
+    "web developers",
+    "web specialist",
+    "front end developer",
+    "UI programmer",
+    "user interface developers",
+    "UI developers",
+    "UI developer",
+    "user interface engineer",
+    "discount supermarket manager",
+    "assistant supermarket manager",
+    "grocery shop manager",
+    "general merchandise manager",
+    "concession store manager",
+    "graduate trainee supermarket manager",
+    "supermarket general store manager",
+    "food supermarket manager",
+    "senior supermarket manager",
+    "trainee supermarket manager",
+    "outlet centre manager",
+    "hypermarket manager",
+    "graduate supermarket manager"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Node.js"
+  ],
+  "suggested_job_roles": [
+    "junior web developer",
+    "front-end developer"
+  ],
+  "raw_titles": [
+    "Store Manager, Corner Market",
+    "Web development bootcamp"
+  ],
+  "project_descriptions": [
+    "Managed 12 employees and the weekly budget at Store Manager, Corner Market.",
+    "- Online shop with HTML, CSS, JavaScript and Node.js at Web development bootcamp (9 months)"
+  ]
+}

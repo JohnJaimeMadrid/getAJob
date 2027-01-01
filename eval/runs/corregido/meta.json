@@ -1,0 +1,7 @@
+{
+  "llm": "qwen2.5:3b",
+  "embeddings": "nomic-embed-text",
+  "cvs": 16,
+  "listings": 159,
+  "listings_with_isco": 0
+}
