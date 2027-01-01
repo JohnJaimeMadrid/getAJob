@@ -1,0 +1,77 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/4c016b68-4116-468c-9dc6-42710c239e4a",
+    "http://data.europa.eu/esco/skill/cc922128-f687-414a-95e0-286597e065ad",
+    "http://data.europa.eu/esco/skill/c062bab3-3ea0-4291-9220-a2d8fef4bead"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+    "http://data.europa.eu/esco/occupation/bb609566-3ab6-44dd-8f48-cf0b15b96827",
+    "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "property developer",
+    "automation engineer",
+    "software developer"
+  ],
+  "alternative_labels": [
+    "commercial developer",
+    "housing developer",
+    "speculative property developer",
+    "office developer",
+    "speculative developer",
+    "developer of real estate",
+    "property developers",
+    "land developer",
+    "speculative builder",
+    "domestic property developer",
+    "house developer",
+    "office property developer",
+    "commercial property developer",
+    "real estate developer",
+    "automated systems specialist",
+    "engineer in automated systems",
+    "agricultural automation engineer",
+    "specialist in automated systems",
+    "automation systems engineer",
+    "automated systems engineer",
+    "engineer in automation",
+    "specialist in automation systems",
+    "manufacturing  engineer in automation",
+    "engineer in automation systems",
+    "application developer",
+    "application programmer",
+    "solutions developer",
+    "programmer",
+    "software specialist",
+    "application software developer",
+    "software developers",
+    "software engineer",
+    "applications engineer",
+    "soft developer",
+    "developer of software"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Azure"
+  ],
+  "suggested_job_roles": [
+    ".NET developer",
+    "ASP.NET developer",
+    "full-stack .NET engineer"
+  ],
+  "raw_titles": [
+    ".NET Developer",
+    ".NET Developer, Baltic Software"
+  ],
+  "project_descriptions": []
+}

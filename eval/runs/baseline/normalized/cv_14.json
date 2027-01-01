@@ -1,0 +1,98 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
+    "http://data.europa.eu/esco/skill/731101d9-94bc-4805-bff4-9578d1bf03b5",
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/4e3fede9-5522-4624-91bc-b59c79fada02",
+    "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+    "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "http://data.europa.eu/esco/occupation/1c36dd08-f6a7-43f2-a889-beebedb71c25"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "packing machinery engineer",
+    "instrumentation engineer",
+    "data scientist",
+    "equipment engineer"
+  ],
+  "alternative_labels": [
+    "machine-packing engineer",
+    "mechanical packing engineer",
+    "mechanical packaging engineer",
+    "packaging engineer",
+    "machine-packing engineering inspector",
+    "packing machinery engineering specialist",
+    "packing machinery engineering adviser",
+    "machine packaging inspector",
+    "machine packaging supervisor",
+    "machine packing inspector",
+    "packing machine engineer",
+    "machine packing engineer",
+    "packaging machinery engineer",
+    "packing machinery inspector",
+    "machine packaging technician",
+    "machine packaging engineer",
+    "packing machinery engineering expert",
+    "packing machinery engineering consultant",
+    "packaging machine engineer",
+    "measurement engineer",
+    "instrumentation engineering consultant",
+    "instrumentation engineer technology engineering expert",
+    "instrumentation engineer technology engineer",
+    "mine instrumentation engineer",
+    "instrumentation engineering adviser",
+    "autonomy engineer",
+    "supervisory control and data acquisition engineer",
+    "instrumentation engineer technology engineering specialist",
+    "instrument engineer",
+    "instrumentation engineer technology engineering adviser",
+    "instrumentation engineer technology engineering consultant",
+    "control and instrumentation engineer",
+    "instrumentation engineering expert",
+    "C&I engineer",
+    "instrumentation engineering specialist",
+    "data scientists",
+    "data engineer",
+    "research data scientist",
+    "data expert",
+    "data research scientist",
+    "equipment engineering adviser",
+    "equipment engineering specialist",
+    "equipment technology engineering specialist",
+    "equipment technology engineering consultant",
+    "equipment engineers",
+    "equipment engineering consultant",
+    "equipment technology engineering expert",
+    "equipment technology engineer",
+    "equipment engineering expert",
+    "equipment technology engineering adviser"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "PyTorch",
+    "Docker"
+  ],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "Python",
+    "PyTorch",
+    "scikit-learn",
+    "SQL",
+    "Docker"
+  ],
+  "suggested_job_roles": [
+    "Machine Learning Engineer",
+    "Python engineer",
+    "data scientist"
+  ],
+  "raw_titles": [
+    "Machine Learning Engineer",
+    "Machine Learning Engineer, Kumo Vision"
+  ],
+  "project_descriptions": []
+}

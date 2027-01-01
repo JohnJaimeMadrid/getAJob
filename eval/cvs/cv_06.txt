@@ -1,0 +1,19 @@
+Marco Bianchi
+Store Manager moving into web development
+
+SUMMARY
+Store manager for 7 years, now changing career to web development.
+
+EXPERIENCE
+Store Manager, Corner Market (7 years)
+- Managed 12 employees and the weekly budget.
+
+TRAINING AND PROJECTS
+Web development bootcamp (9 months)
+- Online shop with HTML, CSS, JavaScript and Node.js.
+
+GOAL
+First job as a junior web developer.
+
+SKILLS
+HTML, CSS, JavaScript, Node.js

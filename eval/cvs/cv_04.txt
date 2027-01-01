@@ -1,0 +1,16 @@
+Amir Rahimi
+Junior Data Analyst
+
+SUMMARY
+Recent statistics graduate looking for a junior data analyst role.
+
+EXPERIENCE
+Data Analysis Intern, Greenfield Retail (4 months)
+- Wrote SQL queries for weekly sales reports.
+- Built a Power BI dashboard and cleaned data in Excel.
+
+PROJECT
+Survey analysis in Python.
+
+SKILLS
+SQL, Excel, Power BI, Python

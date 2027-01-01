@@ -1,0 +1,30 @@
+{
+  "profile": {
+    "candidate_name": "Jonas Weber",
+    "raw_titles": [
+      "DevOps Engineer"
+    ],
+    "years_of_experience": 4,
+    "skills_mentioned": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ],
+    "project_descriptions": [
+      "Operated Linux servers and Kubernetes clusters.",
+      "Automated infrastructure with Terraform.",
+      "Built CI/CD pipelines and Docker images."
+    ],
+    "education": null,
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "DevOps Engineer",
+      "CI/CD Specialist",
+      "Linux Systems Administrator"
+    ]
+  },
+  "error": null,
+  "seconds": 15.41
+}

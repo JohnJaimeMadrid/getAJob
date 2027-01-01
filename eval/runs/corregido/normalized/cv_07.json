@@ -1,0 +1,68 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/c1f78abb-c9ee-4d0c-abbd-2d3b5da35a35",
+    "http://data.europa.eu/esco/skill/d1e954cd-d290-4d80-97c0-7969960d2928",
+    "http://data.europa.eu/esco/skill/5a234b3b-63b4-482f-b481-a1ff9d95bbf8",
+    "http://data.europa.eu/esco/skill/6430eb0d-c6de-46b7-a7fc-3dd2e8e62a69"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/98e58946-3227-4f6c-a5d1-5892fe76883d",
+    "http://data.europa.eu/esco/occupation/dc69f2ed-ebe9-43da-bf9d-31aac874d4c2",
+    "http://data.europa.eu/esco/occupation/99ebf2c2-1811-4c77-b2e6-7008cba29ea0"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "after-sales service technician",
+    "rehabilitation support worker",
+    "veterinary technician"
+  ],
+  "alternative_labels": [
+    "after-sales repair technician",
+    "help-desk technician",
+    "after-sales team member",
+    "after-sales rectification technician",
+    "after-sales maintenance technician",
+    "field technician",
+    "workshop technician",
+    "after-sales support technician",
+    "after-sales installation technician",
+    "sales support technician",
+    "field support technician",
+    "customer service technician",
+    "rehabilitation worker",
+    "disability social worker",
+    "rehabilitation social worker",
+    "reablement officer",
+    "rehabilitation outreach worker",
+    "occupational therapy support worker",
+    "rehabilitation support specialist",
+    "vet practice technician",
+    "vet's technician",
+    "veterinary practice technician",
+    "veterinary auxiliary",
+    "veterinary technicians",
+    "veterinary assistant",
+    "vet technician"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "junior",
+  "seniority_level": 1,
+  "skills_mentioned": [
+    "Windows",
+    "Active Directory",
+    "Office 365",
+    "Ticketing systems"
+  ],
+  "suggested_job_roles": [
+    "IT support technician",
+    "support specialist"
+  ],
+  "raw_titles": [
+    "IT Support Technician",
+    "IT Support Technician, Maple Schools"
+  ],
+  "project_descriptions": []
+}

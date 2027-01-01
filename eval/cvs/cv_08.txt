@@ -1,0 +1,14 @@
+Pawel Nowak
+.NET Developer
+
+SUMMARY
+.NET developer with 5 years of experience.
+
+EXPERIENCE
+.NET Developer, Baltic Software (5 years)
+- Developed business applications with C# and .NET.
+- Wrote stored procedures in SQL Server.
+- Moved two applications to Azure.
+
+SKILLS
+C#, .NET, SQL Server, Azure

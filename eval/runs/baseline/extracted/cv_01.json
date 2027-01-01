@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "candidate_name": "Lena Hofer",
+    "raw_titles": [
+      "Junior Web Developer",
+      "Web Development Intern, Pixel Harbor"
+    ],
+    "years_of_experience": 1,
+    "skills_mentioned": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Git"
+    ],
+    "project_descriptions": [
+      "Built landing pages with HTML, CSS and JavaScript.",
+      "Added small features to a React app.",
+      "Recipe website with React and a public API, versioned with Git."
+    ],
+    "education": [],
+    "inferred_seniority": "junior",
+    "suggested_job_roles": [
+      "Junior Web Developer",
+      "React Developer",
+      "Web Developer Intern"
+    ]
+  },
+  "error": null,
+  "seconds": 23.24
+}

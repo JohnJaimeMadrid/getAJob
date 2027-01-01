@@ -1,0 +1,25 @@
+{
+  "profile": {
+    "candidate_name": "Grace Okafor",
+    "raw_titles": [
+      "IT Support Technician",
+      "IT Support Technician, Maple Schools"
+    ],
+    "years_of_experience": 1,
+    "skills_mentioned": [
+      "Windows",
+      "Active Directory",
+      "Office 365",
+      "Ticketing systems"
+    ],
+    "project_descriptions": [],
+    "education": null,
+    "inferred_seniority": "junior",
+    "suggested_job_roles": [
+      "IT support technician",
+      "support specialist"
+    ]
+  },
+  "error": null,
+  "seconds": 9.5
+}

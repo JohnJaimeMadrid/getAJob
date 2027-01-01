@@ -111,7 +111,11 @@
 </head>
 <body>
   <h1>getAJob</h1>
-  <p class="subtitle">Upload your CV and get matched to live job listings.</p>
+  <p class="subtitle">
+    Upload your CV (PDF, DOCX or TXT) and get your top 5 matching job listings.
+    A local LLM extracts your skills and seniority, maps them to the ESCO taxonomy,
+    and ranks listings by semantic similarity — no data leaves this server.
+  </p>
 
   <form id="upload-form">
     <input type="file" id="cv-file" accept=".txt,.pdf,.docx" required />

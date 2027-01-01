@@ -1,0 +1,92 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe",
+    "http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+    "http://data.europa.eu/esco/occupation/3d2637f9-e56a-4769-b3a9-e413f95c20db",
+    "http://data.europa.eu/esco/occupation/9e2e6e1e-363b-4e1b-a673-7bc0f7343300"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "instrumentation engineer",
+    "import export specialist in beverages",
+    "ICT system administrator"
+  ],
+  "alternative_labels": [
+    "measurement engineer",
+    "instrumentation engineering consultant",
+    "instrumentation engineer technology engineering expert",
+    "instrumentation engineer technology engineer",
+    "mine instrumentation engineer",
+    "instrumentation engineering adviser",
+    "autonomy engineer",
+    "supervisory control and data acquisition engineer",
+    "instrumentation engineer technology engineering specialist",
+    "instrument engineer",
+    "instrumentation engineer technology engineering adviser",
+    "instrumentation engineer technology engineering consultant",
+    "control and instrumentation engineer",
+    "instrumentation engineering expert",
+    "C&I engineer",
+    "instrumentation engineering specialist",
+    "graduate export specialist in beverages",
+    "assistant import specialist in beverages",
+    "trainee import specialist in beverages",
+    "assistant import export specialist in beverages",
+    "senior import export specialist in beverages",
+    "graduate import export specialist in beverages",
+    "senior export specialist in beverages",
+    "graduate import specialist in beverages",
+    "assistant export specialist in beverages",
+    "international trade compliance specialist in beverages",
+    "trainee import export specialist in beverages",
+    "senior import specialist in beverages",
+    "customs compliance specialist in beverages",
+    "trainee export specialist in beverages",
+    "enterprise administrator",
+    "IT system administrator",
+    "ICT systems administrator",
+    "ICT sysadmins",
+    "IT systems administrator",
+    "ICT sysadmin",
+    "ICT systems administrators",
+    "system and network administrator",
+    "server administrator",
+    "system and networks administrator",
+    "network administrator",
+    "ICT system administrators",
+    "sysadmin"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "Docker",
+    "Kubernetes",
+    "Terraform"
+  ],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "Terraform",
+    "CI/CD"
+  ],
+  "suggested_job_roles": [
+    "DevOps Engineer",
+    "CI/CD Specialist",
+    "Linux Systems Administrator"
+  ],
+  "raw_titles": [
+    "DevOps Engineer"
+  ],
+  "project_descriptions": [
+    "Operated Linux servers and Kubernetes clusters.",
+    "Automated infrastructure with Terraform.",
+    "Built CI/CD pipelines and Docker images."
+  ]
+}

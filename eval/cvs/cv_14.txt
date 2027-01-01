@@ -1,0 +1,14 @@
+Mei Tanaka
+Machine Learning Engineer
+
+SUMMARY
+Machine learning engineer with 3 years of experience.
+
+EXPERIENCE
+Machine Learning Engineer, Kumo Vision (3 years)
+- Trained image models with Python and PyTorch.
+- Built baselines with scikit-learn and read data with SQL.
+- Served models in Docker.
+
+SKILLS
+Python, PyTorch, scikit-learn, SQL, Docker

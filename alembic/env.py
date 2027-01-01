@@ -9,10 +9,11 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Read DATABASE_URL from environment and convert asyncpg driver to psycopg2-compatible
-# for alembic's synchronous migration runner.
+# Read DATABASE_URL from environment and switch to the synchronous psycopg2 driver.
+# Name it explicitly: SQLAlchemy 2.1 maps plain "postgresql://" to psycopg 3.
 _url = os.environ.get("DATABASE_URL", "")
 _url = _url.replace("postgresql+asyncpg://", "postgresql://")
+_url = _url.replace("postgresql://", "postgresql+psycopg2://")
 config.set_main_option("sqlalchemy.url", _url)
 
 target_metadata = None

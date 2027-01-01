@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "candidate_name": "Sofia Lindgren",
+    "raw_titles": [
+      "Senior Full Stack Developer",
+      "Senior Full Stack Developer",
+      "Web Developer"
+    ],
+    "years_of_experience": 10,
+    "skills_mentioned": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "project_descriptions": [
+      "Led the rebuild of a patient portal with TypeScript, React and Node.js.",
+      "Designed the PostgreSQL model and deployed on AWS."
+    ],
+    "education": [],
+    "inferred_seniority": "senior",
+    "suggested_job_roles": [
+      "Senior Full Stack Developer",
+      "React developer",
+      "AWS architect"
+    ]
+  },
+  "error": null,
+  "seconds": 36.09
+}

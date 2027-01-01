@@ -1,0 +1,14 @@
+Jonas Weber
+DevOps Engineer
+
+SUMMARY
+DevOps engineer with 4 years of experience.
+
+EXPERIENCE
+DevOps Engineer, Rheinport IT (4 years)
+- Operated Linux servers and Kubernetes clusters.
+- Automated infrastructure with Terraform.
+- Built CI/CD pipelines and Docker images.
+
+SKILLS
+Linux, Docker, Kubernetes, Terraform, CI/CD

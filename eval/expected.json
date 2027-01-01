@@ -1,0 +1,151 @@
+{
+  "cv_01": {
+    "seniority": "junior",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Git"
+    ]
+  },
+  "cv_02": {
+    "seniority": "mid",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Git"
+    ]
+  },
+  "cv_03": {
+    "seniority": "senior",
+    "skills": [
+      "Go",
+      "Kubernetes",
+      "gRPC",
+      "PostgreSQL",
+      "Docker"
+    ]
+  },
+  "cv_04": {
+    "seniority": "junior",
+    "skills": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Python"
+    ]
+  },
+  "cv_05": {
+    "seniority": "mid",
+    "skills": [
+      "SQL",
+      "Excel",
+      "Tableau",
+      "Financial reporting"
+    ]
+  },
+  "cv_06": {
+    "seniority": "junior",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js"
+    ]
+  },
+  "cv_07": {
+    "seniority": "junior",
+    "skills": [
+      "Windows",
+      "Active Directory",
+      "Office 365",
+      "Ticketing systems"
+    ]
+  },
+  "cv_08": {
+    "seniority": "mid",
+    "skills": [
+      "C#",
+      ".NET",
+      "SQL Server",
+      "Azure"
+    ]
+  },
+  "cv_09": {
+    "seniority": "senior",
+    "skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "AWS"
+    ]
+  },
+  "cv_10": {
+    "seniority": "mid",
+    "skills": [
+      "SEO",
+      "Google Analytics",
+      "Google Ads",
+      "Content marketing"
+    ]
+  },
+  "cv_11": {
+    "seniority": "junior",
+    "skills": [
+      "Salesforce",
+      "Cold calling",
+      "Lead generation"
+    ]
+  },
+  "cv_12": {
+    "seniority": "senior",
+    "skills": [
+      "Product roadmap",
+      "Jira",
+      "User research",
+      "A/B testing"
+    ]
+  },
+  "cv_13": {
+    "seniority": "mid",
+    "skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ]
+  },
+  "cv_14": {
+    "seniority": "mid",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "SQL",
+      "Docker"
+    ]
+  },
+  "cv_15": {
+    "seniority": "mid",
+    "skills": [
+      "SQL",
+      "Linux",
+      "Troubleshooting",
+      "REST APIs"
+    ]
+  },
+  "cv_16": {
+    "seniority": "mid",
+    "skills": [
+      "Requirements analysis",
+      "SQL",
+      "Excel",
+      "Process modelling"
+    ]
+  }
+}

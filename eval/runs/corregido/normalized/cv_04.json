@@ -1,0 +1,94 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "http://data.europa.eu/esco/skill/45af158b-b189-43a2-9b3e-4e69c9b8d799",
+    "http://data.europa.eu/esco/skill/5bf7f85a-b080-4b27-8ddc-9f62af4643f5",
+    "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+    "http://data.europa.eu/esco/occupation/35bedc78-1c15-4db7-9c6d-c55e9b5c7b54",
+    "http://data.europa.eu/esco/occupation/160c1469-bbb6-48d3-b2a7-db8b30d724b5",
+    "http://data.europa.eu/esco/occupation/bf89925d-00a1-4f94-ab3b-2148c887af33"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "data analyst",
+    "property developer",
+    "venue programmer",
+    "actuarial assistant",
+    "retail entrepreneur"
+  ],
+  "alternative_labels": [
+    "data warehousing analyst",
+    "data analysts",
+    "data warehouse analyst",
+    "data storage analyst",
+    "commercial developer",
+    "housing developer",
+    "speculative property developer",
+    "office developer",
+    "speculative developer",
+    "developer of real estate",
+    "property developers",
+    "land developer",
+    "speculative builder",
+    "domestic property developer",
+    "house developer",
+    "office property developer",
+    "commercial property developer",
+    "real estate developer",
+    "venue booker & promoter",
+    "club programmer",
+    "dance programmer",
+    "venue programming assistant",
+    "in-house promoter",
+    "music programmer",
+    "venue booker",
+    "theatre programmer",
+    "actuarial analyst assistant",
+    "actuarial aide",
+    "senior actuarial aide",
+    "actuarial assistant - life product development",
+    "senoir actuarial assistant",
+    "junior actuarial aide",
+    "junior actuarial assistant",
+    "shop keeper",
+    "retail product developer",
+    "retail business entrepreneur",
+    "retail sales entrepreneur",
+    "retail trade entrepreneur",
+    "retailer",
+    "shopping entrepreneur",
+    "retail business developer",
+    "retail business transformer",
+    "retail innovator",
+    "entrepreneur",
+    "retail experience entrepreneur"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "junior",
+  "seniority_level": 1,
+  "skills_mentioned": [
+    "SQL",
+    "Excel",
+    "Power BI",
+    "Python"
+  ],
+  "suggested_job_roles": [
+    "data analyst",
+    "Python developer",
+    "SQL programmer"
+  ],
+  "raw_titles": [
+    "Junior Data Analyst",
+    "Data Analysis Intern, Greenfield Retail"
+  ],
+  "project_descriptions": [
+    "Survey analysis in Python."
+  ]
+}

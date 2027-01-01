@@ -1,0 +1,300 @@
+{
+  "cv_01": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5720681583?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=CBAEC5D8EC81DBD2ABB2595942B87EA68CF17275"
+      ],
+      "seconds": 3.22
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-web-development-specialist-marketers-in-demand-1131516",
+        "https://www.adzuna.co.uk/jobs/land/ad/5706318016?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=E0A340C00499F3E2D2DBFFBF9BFD8332B2349079",
+        "https://www.adzuna.co.uk/jobs/land/ad/5721899900?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=AD0E482DA485160CB9FE535512E74690F468DD4A",
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://remoteOK.com/remote-jobs/remote-devrel-content-creator-superplane-1131594"
+      ],
+      "seconds": 0.17,
+      "tier": "unranked"
+    }
+  },
+  "cv_02": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.72
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-net-developer-advocate-jetbrains-1131563",
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684114?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=7B9D20EE2ED308EE7DC966DBD54C30CD18FF15E9",
+        "https://remoteOK.com/remote-jobs/remote-software-engineer-obsidian-security-1131595",
+        "https://www.adzuna.co.uk/jobs/land/ad/5730148926?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=A4DCCBAF4593BF9F981B100866739A806F251ECC"
+      ],
+      "seconds": 0.09,
+      "tier": "unranked"
+    }
+  },
+  "cv_03": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.15
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-staff-backend-engineer-core-product-kalepa-1131586",
+        "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-valon-mortgage-1131504",
+        "https://remoteOK.com/remote-jobs/remote-director-of-legal-operations-solutus-legal-search-1131498",
+        "https://remoteOK.com/remote-jobs/remote-principal-data-engineer-extend-1131491",
+        "https://remoteOK.com/remote-jobs/remote-staff-engineer-platform-engineering-highlevel-1131588"
+      ],
+      "seconds": 0.29,
+      "tier": "unranked"
+    }
+  },
+  "cv_04": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5730148926?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=A4DCCBAF4593BF9F981B100866739A806F251ECC",
+        "https://www.adzuna.co.uk/jobs/land/ad/5709768658?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=40BA38649111C84F4FBE359F1D873AE20F0D10BA",
+        "https://www.adzuna.co.uk/jobs/land/ad/5727048395?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=8FD812A7F2BD0BEA234DB9BFFB4022EFBF9BC753",
+        "https://www.adzuna.co.uk/jobs/land/ad/5728130847?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=C256CA9A98D4B7D00C44FE32B6D29C349E3808A9"
+      ],
+      "seconds": 2.24
+    },
+    "vector": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5727038730?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=469B9CB2D9B2FEDF66D3E34372F5A84CFC6A564C",
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://www.adzuna.co.uk/jobs/land/ad/5716031400?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=9B5D61CB2F06F9227071D36E716D92DDEB81989D",
+        "https://www.adzuna.co.uk/jobs/land/ad/5716031435?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=2C72D0699C36FCF11BAE06CBE17F6C77DD5EB2F8",
+        "https://remoteOK.com/remote-jobs/remote-crypto-trader-maidel-group-1131541"
+      ],
+      "seconds": 0.2,
+      "tier": "unranked"
+    }
+  },
+  "cv_05": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5730148926?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=A4DCCBAF4593BF9F981B100866739A806F251ECC",
+        "https://www.adzuna.co.uk/jobs/land/ad/5709768658?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=40BA38649111C84F4FBE359F1D873AE20F0D10BA",
+        "https://www.adzuna.co.uk/jobs/land/ad/5727048395?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=8FD812A7F2BD0BEA234DB9BFFB4022EFBF9BC753",
+        "https://www.adzuna.co.uk/jobs/land/ad/5728130847?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=C256CA9A98D4B7D00C44FE32B6D29C349E3808A9"
+      ],
+      "seconds": 1.29
+    },
+    "vector": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5727038730?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=469B9CB2D9B2FEDF66D3E34372F5A84CFC6A564C",
+        "https://remoteOK.com/remote-jobs/remote-crypto-trader-maidel-group-1131541",
+        "https://remoteOK.com/remote-jobs/remote-capture-analyst-altarum-1131585",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720681536?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=338A804E72DD530612D300AB3DFA0703003BC106",
+        "https://remoteOK.com/remote-jobs/remote-sales-development-representative-kiavi-1131514"
+      ],
+      "seconds": 0.22,
+      "tier": "unranked"
+    }
+  },
+  "cv_06": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5720681583?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=CBAEC5D8EC81DBD2ABB2595942B87EA68CF17275"
+      ],
+      "seconds": 2.1
+    },
+    "vector": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5721899900?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=AD0E482DA485160CB9FE535512E74690F468DD4A",
+        "https://www.adzuna.co.uk/jobs/land/ad/5719658943?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=AFDB1C20448ABA68A9E91EB3A25B599CD3FE273B",
+        "https://www.adzuna.co.uk/jobs/land/ad/5719541281?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=B77AF1A891C8B034E2A739D9530F9AA2A0562E52",
+        "https://remoteOK.com/remote-jobs/remote-net-developer-advocate-jetbrains-1131563",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684114?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=7B9D20EE2ED308EE7DC966DBD54C30CD18FF15E9"
+      ],
+      "seconds": 0.18,
+      "tier": "unranked"
+    }
+  },
+  "cv_07": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.73
+    },
+    "vector": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5721788512?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=2D7558CC11A5948B4C096E236C9995AF15E9C11F",
+        "https://remoteOK.com/remote-jobs/remote-data-entry-coordinator-profound-research-1131500",
+        "https://remoteOK.com/remote-jobs/remote-business-development-representative-sprinto-1131577",
+        "https://remoteOK.com/remote-jobs/remote-it-support-technician-avalere-health-1131591",
+        "https://remoteOK.com/remote-jobs/remote-appointment-setter-mexico-hirehawk-1131581"
+      ],
+      "seconds": 0.16,
+      "tier": "unranked"
+    }
+  },
+  "cv_08": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684051?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=C290C65D0ADDD5206496839E8A663F40C3CC68D7",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684237?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=EF7EC724CC8226F52C7F2A62FE5D144D1C130783",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684114?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=7B9D20EE2ED308EE7DC966DBD54C30CD18FF15E9",
+        "https://www.adzuna.co.uk/jobs/land/ad/5712890143?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=C33B04623C2B25AD2DEBDD79CF1157B27A5BD5EB"
+      ],
+      "seconds": 2.08
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://remoteOK.com/remote-jobs/remote-devrel-content-creator-superplane-1131594",
+        "https://remoteOK.com/remote-jobs/remote-software-engineer-sticker-mule-1131592",
+        "https://remoteOK.com/remote-jobs/remote-net-developer-advocate-jetbrains-1131563",
+        "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-phaidra-1131567"
+      ],
+      "seconds": 0.19,
+      "tier": "unranked"
+    }
+  },
+  "cv_09": {
+    "keyword": {
+      "urls": [],
+      "seconds": 2.2
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-staff-engineer-platform-engineering-highlevel-1131588",
+        "https://remoteOK.com/remote-jobs/remote-staff-backend-engineer-core-product-kalepa-1131586",
+        "https://remoteOK.com/remote-jobs/remote-senior-sales-engineer-glia-1131576",
+        "https://remoteOK.com/remote-jobs/remote-tech-lead-zensurance-1131509",
+        "https://remoteOK.com/remote-jobs/remote-senior-data-engineer-valon-mortgage-1131504"
+      ],
+      "seconds": 0.28,
+      "tier": "unranked"
+    }
+  },
+  "cv_10": {
+    "keyword": {
+      "urls": [],
+      "seconds": 0.93
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-freelance-seo-aeo-strategist-smartbug-media-point-sucess-globalia-1131555",
+        "https://remoteOK.com/remote-jobs/remote-vp-of-product-and-partnerships-uconnect-1131558",
+        "https://remoteOK.com/remote-jobs/remote-project-manager-french-english-fluent-brandtech-1131548",
+        "https://remoteOK.com/remote-jobs/remote-recruiter-gtm-sales-doordash-usa-1131573",
+        "https://remoteOK.com/remote-jobs/remote-digital-marketing-manager-care-access-1131568"
+      ],
+      "seconds": 0.25,
+      "tier": "unranked"
+    }
+  },
+  "cv_11": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.03
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-solutions-engineering-post-sales-geotab-1131501",
+        "https://remoteOK.com/remote-jobs/remote-recruiter-gtm-sales-doordash-usa-1131573",
+        "https://remoteOK.com/remote-jobs/remote-project-manager-french-english-fluent-brandtech-1131548",
+        "https://remoteOK.com/remote-jobs/remote-business-development-representative-sprinto-1131577",
+        "https://remoteOK.com/remote-jobs/remote-technical-solutions-analyst-varicent-1131557"
+      ],
+      "seconds": 0.18,
+      "tier": "unranked"
+    }
+  },
+  "cv_12": {
+    "keyword": {
+      "urls": [],
+      "seconds": 2.28
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-senior-marketing-manager-cro-experience-required-precision-medicine-group-1131536",
+        "https://remoteOK.com/remote-jobs/remote-principal-data-engineer-extend-1131491",
+        "https://remoteOK.com/remote-jobs/remote-staff-engineer-platform-engineering-highlevel-1131588",
+        "https://www.adzuna.co.uk/jobs/land/ad/5706318016?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=E0A340C00499F3E2D2DBFFBF9BFD8332B2349079",
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520"
+      ],
+      "seconds": 0.2,
+      "tier": "unranked"
+    }
+  },
+  "cv_13": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.89
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://remoteOK.com/remote-jobs/remote-software-engineer-sticker-mule-1131592",
+        "https://remoteOK.com/remote-jobs/remote-solutions-engineering-post-sales-geotab-1131501",
+        "https://remoteOK.com/remote-jobs/remote-customer-success-manager-cipherhealth-1131525",
+        "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-phaidra-1131567"
+      ],
+      "seconds": 0.28,
+      "tier": "unranked"
+    }
+  },
+  "cv_14": {
+    "keyword": {
+      "urls": [],
+      "seconds": 1.86
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-software-engineer-sticker-mule-1131592",
+        "https://remoteOK.com/remote-jobs/remote-analytics-engineer-civitech-1131512",
+        "https://remoteOK.com/remote-jobs/remote-nuclear-engineer-iii-nuclear-safety-analysis-deep-fission-inc-1131560",
+        "https://remoteOK.com/remote-jobs/remote-application-support-engineer-cresta-1131596",
+        "https://remoteOK.com/remote-jobs/remote-talent-acquisition-pipeline-manager-nava-pbc-1131513"
+      ],
+      "seconds": 0.28,
+      "tier": "unranked"
+    }
+  },
+  "cv_15": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5720681583?se=vvVEI6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=CBAEC5D8EC81DBD2ABB2595942B87EA68CF17275"
+      ],
+      "seconds": 4.13
+    },
+    "vector": {
+      "urls": [
+        "https://remoteOK.com/remote-jobs/remote-application-support-engineer-cresta-1131596",
+        "https://remoteOK.com/remote-jobs/remote-devrel-content-creator-superplane-1131594",
+        "https://remoteOK.com/remote-jobs/remote-software-engineer-sticker-mule-1131592",
+        "https://remoteOK.com/remote-jobs/remote-nuclear-engineer-iii-nuclear-safety-analysis-deep-fission-inc-1131560",
+        "https://remoteOK.com/remote-jobs/remote-analytics-engineer-civitech-1131512"
+      ],
+      "seconds": 0.11,
+      "tier": "unranked"
+    }
+  },
+  "cv_16": {
+    "keyword": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5730148926?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=A4DCCBAF4593BF9F981B100866739A806F251ECC",
+        "https://www.adzuna.co.uk/jobs/land/ad/5709768658?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=40BA38649111C84F4FBE359F1D873AE20F0D10BA",
+        "https://www.adzuna.co.uk/jobs/land/ad/5727048395?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=8FD812A7F2BD0BEA234DB9BFFB4022EFBF9BC753",
+        "https://www.adzuna.co.uk/jobs/land/ad/5728130847?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=C256CA9A98D4B7D00C44FE32B6D29C349E3808A9"
+      ],
+      "seconds": 1.86
+    },
+    "vector": {
+      "urls": [
+        "https://www.adzuna.co.uk/jobs/land/ad/5727038730?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=469B9CB2D9B2FEDF66D3E34372F5A84CFC6A564C",
+        "https://remoteOK.com/remote-jobs/remote-engineering-manager-ai-fleet-management-amp-honk-spotify-1131520",
+        "https://www.adzuna.co.uk/jobs/land/ad/5716031409?se=kr73I6pQ8RGH_dNRytL1PQ&utm_medium=api&utm_source=6ba88703&v=21CBEC5DE23FBD8C52363D65F8C8D91518708854",
+        "https://www.adzuna.co.uk/jobs/land/ad/5720684114?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=7B9D20EE2ED308EE7DC966DBD54C30CD18FF15E9",
+        "https://www.adzuna.co.uk/jobs/land/ad/5712890143?se=2sqGIqpQ8RGNw-9vM3bulQ&utm_medium=api&utm_source=6ba88703&v=C33B04623C2B25AD2DEBDD79CF1157B27A5BD5EB"
+      ],
+      "seconds": 0.13,
+      "tier": "unranked"
+    }
+  }
+}

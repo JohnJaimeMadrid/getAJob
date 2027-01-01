@@ -1,0 +1,99 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/867137fb-ff1b-4ca3-99f3-cb6969aa2c68",
+    "http://data.europa.eu/esco/skill/ca49f512-4434-49c1-8f49-9a078b60d2fe",
+    "http://data.europa.eu/esco/skill/03cf7836-708c-4d43-94ed-3d8beb170655",
+    "http://data.europa.eu/esco/skill/a8d07b5a-c1a1-42c6-9d53-db9c7a2ca996"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/d35f9e79-5778-43b4-8667-0e3ba1fcb19a",
+    "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+    "http://data.europa.eu/esco/occupation/e1c72b5f-4c5c-487c-a6df-e84b64a51dae",
+    "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "shelf filler",
+    "property developer",
+    "ICT system architect",
+    "web developer"
+  ],
+  "alternative_labels": [
+    "outlet centre shelf stacker",
+    "trainee shelf stacker",
+    "trainee shelf filler",
+    "shop shelf filler",
+    "rack jobber",
+    "filling station shelf filler",
+    "outlet centre shelf filler",
+    "hypermarket shelf filler",
+    "department store shelf stacker",
+    "department store shelf filler",
+    "senior shelf stacker",
+    "supermarket shelf filler",
+    "senior shelf filler",
+    "supermarket shelf stacker",
+    "shelf stacker",
+    "filling station shelf stacker",
+    "shop shelf stacker",
+    "garden centre shelf filler",
+    "garden centre shelf stacker",
+    "hypermarket shelf stacker",
+    "commercial developer",
+    "housing developer",
+    "speculative property developer",
+    "office developer",
+    "speculative developer",
+    "developer of real estate",
+    "property developers",
+    "land developer",
+    "speculative builder",
+    "domestic property developer",
+    "house developer",
+    "office property developer",
+    "commercial property developer",
+    "real estate developer",
+    "ICT systems architect",
+    "solution architect",
+    "IT systems architect",
+    "IT system architect",
+    "systems architect",
+    "ICT system architects",
+    "ICT systems architects",
+    "information systems architect",
+    "web programmer",
+    "web application developer",
+    "web engineer",
+    "web developers",
+    "web specialist"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "AWS"
+  ],
+  "inferred_seniority": "senior",
+  "seniority_level": 3,
+  "skills_mentioned": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "AWS"
+  ],
+  "suggested_job_roles": [
+    "Senior Full Stack Developer",
+    "React developer",
+    "AWS architect"
+  ],
+  "raw_titles": [
+    "Senior Full Stack Developer",
+    "Senior Full Stack Developer",
+    "Web Developer"
+  ],
+  "project_descriptions": [
+    "Led the rebuild of a patient portal with TypeScript, React and Node.js.",
+    "Designed the PostgreSQL model and deployed on AWS."
+  ]
+}

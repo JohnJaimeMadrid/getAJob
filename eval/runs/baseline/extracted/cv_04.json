@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "candidate_name": "Amir Rahimi",
+    "raw_titles": [
+      "Junior Data Analyst",
+      "Data Analysis Intern, Greenfield Retail"
+    ],
+    "years_of_experience": 4,
+    "skills_mentioned": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Python"
+    ],
+    "project_descriptions": [
+      "Survey analysis in Python."
+    ],
+    "education": null,
+    "inferred_seniority": "junior",
+    "suggested_job_roles": [
+      "data analyst",
+      "Python developer",
+      "SQL programmer"
+    ]
+  },
+  "error": null,
+  "seconds": 10.51
+}

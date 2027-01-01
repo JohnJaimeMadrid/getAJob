@@ -1,0 +1,74 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/b04f377b-ee80-4b38-aca1-19d266a23b17",
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "http://data.europa.eu/esco/skill/45af158b-b189-43a2-9b3e-4e69c9b8d799",
+    "http://data.europa.eu/esco/skill/98301d4a-2cc3-439d-8d7f-0b6ac76302bb"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+    "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "http://data.europa.eu/esco/occupation/fe0fa514-b48d-4a53-9757-a283c0baacf0"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "business analyst",
+    "property developer",
+    "data analyst",
+    "ICT business analyst"
+  ],
+  "alternative_labels": [
+    "standardisation expert",
+    "business strategy analyst",
+    "standardization expert",
+    "business development analyst",
+    "business strategy consultant",
+    "management consultant",
+    "standardisation manager",
+    "organisational developer",
+    "commercial developer",
+    "housing developer",
+    "speculative property developer",
+    "office developer",
+    "speculative developer",
+    "developer of real estate",
+    "property developers",
+    "land developer",
+    "speculative builder",
+    "domestic property developer",
+    "house developer",
+    "office property developer",
+    "commercial property developer",
+    "real estate developer",
+    "data warehousing analyst",
+    "data analysts",
+    "data warehouse analyst",
+    "data storage analyst",
+    "ICT business analysts",
+    "business process specialist",
+    "IT business analyst"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "requirements analysis",
+    "SQL",
+    "Excel",
+    "process modelling"
+  ],
+  "suggested_job_roles": [
+    "business analyst",
+    "SQL developer",
+    "data analyst"
+  ],
+  "raw_titles": [
+    "Business Analyst",
+    "Business Analyst, Civic Systems"
+  ],
+  "project_descriptions": []
+}

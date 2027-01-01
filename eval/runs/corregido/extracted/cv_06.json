@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "candidate_name": "Marco Bianchi",
+    "raw_titles": [
+      "Store Manager, Corner Market",
+      "Web development bootcamp"
+    ],
+    "years_of_experience": 7,
+    "skills_mentioned": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js"
+    ],
+    "project_descriptions": [
+      "Managed 12 employees and the weekly budget at Store Manager, Corner Market.",
+      "- Online shop with HTML, CSS, JavaScript and Node.js at Web development bootcamp (9 months)"
+    ],
+    "education": [],
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "junior web developer",
+      "front-end developer"
+    ]
+  },
+  "error": null,
+  "seconds": 12.26
+}

@@ -1,0 +1,63 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "http://data.europa.eu/esco/skill/625b57ee-29d4-425b-bf99-9fd54dd021fe",
+    "http://data.europa.eu/esco/skill/334e3e49-fb02-4051-809a-f06adfdc1c40",
+    "http://data.europa.eu/esco/skill/1ce4cddd-4a74-458e-a2d4-152ca939475a"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/fde4372d-8293-42de-afbb-8b5a9b274fe7",
+    "http://data.europa.eu/esco/occupation/0464b062-cea6-4164-b10d-956c61956ae7",
+    "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "application engineer",
+    "ICT security administrator",
+    "web developer"
+  ],
+  "alternative_labels": [
+    "application engineering adviser",
+    "application engineering consultant",
+    "applied research engineer",
+    "application technology engineer",
+    "application engineering expert",
+    "applied engineer",
+    "application technology engineering expert",
+    "application technology engineering consultant",
+    "application technology engineering specialist",
+    "application engineering specialist",
+    "application technology engineering adviser",
+    "network security administrator",
+    "system security administrator",
+    "ICT security administrators",
+    "IT security administrator",
+    "web programmer",
+    "web application developer",
+    "web engineer",
+    "web developers",
+    "web specialist"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "SQL",
+    "Linux",
+    "Troubleshooting",
+    "REST APIs"
+  ],
+  "suggested_job_roles": [
+    "application support engineer",
+    "linux administrator",
+    "web developer"
+  ],
+  "raw_titles": [
+    "Application Support Engineer",
+    "Application Support Engineer, Paylane"
+  ],
+  "project_descriptions": []
+}

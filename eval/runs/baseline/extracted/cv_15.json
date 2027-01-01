@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "candidate_name": "Rosa Jimenez",
+    "raw_titles": [
+      "Application Support Engineer",
+      "Application Support Engineer, Paylane"
+    ],
+    "years_of_experience": 3,
+    "skills_mentioned": [
+      "SQL",
+      "Linux",
+      "Troubleshooting",
+      "REST APIs"
+    ],
+    "project_descriptions": [],
+    "education": [],
+    "inferred_seniority": "mid",
+    "suggested_job_roles": [
+      "application support engineer",
+      "linux administrator",
+      "web developer"
+    ]
+  },
+  "error": null,
+  "seconds": 10.36
+}

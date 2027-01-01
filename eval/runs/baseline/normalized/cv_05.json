@@ -1,0 +1,88 @@
+{
+  "esco_skill_uris": [
+    "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
+    "http://data.europa.eu/esco/skill/45af158b-b189-43a2-9b3e-4e69c9b8d799",
+    "http://data.europa.eu/esco/skill/4a855abe-ac5b-4e95-ac10-3c1adceeee28"
+  ],
+  "esco_occupation_uris": [
+    "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "http://data.europa.eu/esco/occupation/8d586ee9-0ab1-4155-a3b0-2ca786c8e48c",
+    "http://data.europa.eu/esco/occupation/30ca97f4-a4fd-4189-a781-ac08f6b09b78",
+    "http://data.europa.eu/esco/occupation/1e331638-3f66-4641-9c49-56a94235f94c"
+  ],
+  "isco_unit_group": null,
+  "isco_minor_group": null,
+  "isco_major_group": null,
+  "occupation_labels": [
+    "data analyst",
+    "financial analyst",
+    "call centre analyst",
+    "insurance rating analyst"
+  ],
+  "alternative_labels": [
+    "data warehousing analyst",
+    "data analysts",
+    "data warehouse analyst",
+    "data storage analyst",
+    "financial markets report writer",
+    "structured finance analyst",
+    "financial markets analyst",
+    "company analyst",
+    "financial markets forecaster",
+    "stock market analyst",
+    "economic analyst",
+    "financial markets researcher",
+    "financial markets specialist",
+    "treasury analyst",
+    "banking analyst",
+    "capital markets analyst",
+    "credit analyst",
+    "financial researcher",
+    "m&a analyst",
+    "CRM data analyst",
+    "trainee call centre analyst",
+    "assistant call centre analyst",
+    "sales data analyst",
+    "assistant data analyst",
+    "marketing data analyst",
+    "call center agent",
+    "trainee data analyst",
+    "call centre operations analyst",
+    "graduate call centre analyst",
+    "senior data analyst",
+    "service desk analyst",
+    "customer data analyst",
+    "call centre reporting analyst",
+    "contact centre analyst",
+    "IT data analyst",
+    "senior call centre analyst",
+    "graduate data analyst",
+    "insurance analyst",
+    "insurance assessors",
+    "insurance assessor",
+    "insurance raters",
+    "insurance rater",
+    "insurance analysts"
+  ],
+  "essential_skill_uris": [],
+  "fallback_skills": [
+    "Tableau"
+  ],
+  "inferred_seniority": "mid",
+  "seniority_level": 2,
+  "skills_mentioned": [
+    "SQL",
+    "Excel",
+    "Tableau",
+    "Financial reporting"
+  ],
+  "suggested_job_roles": [
+    "data analyst",
+    "financial analyst"
+  ],
+  "raw_titles": [
+    "Finance Data Analyst",
+    "Finance Data Analyst, Oakmere Insurance"
+  ],
+  "project_descriptions": []
+}

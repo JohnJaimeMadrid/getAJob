@@ -1,0 +1,16 @@
+Lena Hofer
+Junior Web Developer
+
+SUMMARY
+Junior web developer looking for a first full-time role.
+
+EXPERIENCE
+Web Development Intern, Pixel Harbor (6 months)
+- Built landing pages with HTML, CSS and JavaScript.
+- Added small features to a React app.
+
+PROJECT
+Recipe website with React and a public API, versioned with Git.
+
+SKILLS
+HTML, CSS, JavaScript, React, Git

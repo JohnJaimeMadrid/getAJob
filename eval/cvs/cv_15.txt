@@ -1,0 +1,14 @@
+Rosa Jimenez
+Application Support Engineer
+
+SUMMARY
+Application support engineer with 3 years of experience.
+
+EXPERIENCE
+Application Support Engineer, Paylane (3 years)
+- Solved customer incidents in a web application.
+- Checked data with SQL and logs on Linux.
+- Did troubleshooting of REST APIs with the developers.
+
+SKILLS
+SQL, Linux, Troubleshooting, REST APIs
