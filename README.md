@@ -1,5 +1,7 @@
 # getAJob — CV-to-Job Matching with a Self-Hosted LLM and Vector Search
 
+[![Tests](https://github.com/JohnJaimeMadrid/getAJob/actions/workflows/tests.yml/badge.svg)](https://github.com/JohnJaimeMadrid/getAJob/actions/workflows/tests.yml)
+
 getAJob reads a CV, turns it into a structured profile with a locally hosted LLM, normalizes the skills against the EU **ESCO** taxonomy and returns the five best-matching live job listings. Candidates and job postings are also embedded and stored in **PostgreSQL + pgvector**, so the service can match in both directions: CV → jobs and job posting → candidates.
 
 The whole stack runs on a small VPS (3.8 GB RAM) with Docker Compose and is deployed with Dokploy.
@@ -89,6 +91,30 @@ Optional variables: `OLLAMA_MODEL`, `EMBED_MODEL`, `PIPELINE_TIMEOUT_SECONDS`, `
 - **Built for a 3.8 GB server.** A small model, one pipeline at a time (semaphore), streamed LLM responses so a cancelled job frees memory right away, and memory limits per container.
 - **Fast response first, embeddings later.** The user gets results as soon as the classic matching finishes; embedding and storing the profile happen in the background.
 - **ESCO as the shared vocabulary.** Skills from CVs and from job postings are mapped to the same taxonomy, so different wordings of the same skill can still be matched.
+
+## Testing
+
+### Unit tests
+
+The `tests/` directory holds 19 pytest tests. They require no database, Ollama or network connection and run in under a second.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+### Browser tests (BDD)
+
+Three Gherkin scenarios in `e2e/features/upload_cv.feature` verify the upload flow with Playwright and a mocked backend:
+
+```bash
+python -m playwright install chromium
+python -m behave e2e/features
+```
+
+**What is simulated:** the browser tests intercept `POST /match` and `GET /results/{job_id}` at the network level using `page.route`. No real backend, LLM, database or external API is involved. These tests verify that the interface behaves correctly given specific API responses — they are not full end-to-end tests of the matching pipeline.
+
+Screenshots of failing scenarios are saved to `e2e/reports/`. Both test suites run automatically on every push and pull request via GitHub Actions. The workflow was developed with [Claude Code](https://claude.ai/code).
 
 ## Evaluation
 
