@@ -214,7 +214,7 @@
       try {
         const res  = await fetch('/match', { method: 'POST', body: formData });
         const data = await res.json();
-        if (!res.ok) { showError(data.detail || res.statusText); return; }
+        if (!res.ok) { showError(data.detail || res.statusText); submitBtn.disabled = false; return; }
         jobId = data.job_id;
       } catch (err) {
         showError(`Upload failed: ${err.message}`);
