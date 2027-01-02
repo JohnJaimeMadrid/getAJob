@@ -7,3 +7,5 @@ __pycache__/
 Claude outputs/
 # Listing embeddings: large and rebuilt by the benchmark
 eval/runs/listings_*.json
+e2e/reports/
+venv/
