@@ -24,7 +24,7 @@ def test_isco_lookup_accepts_a_match_with_score_zero(monkeypatch):
                         lambda text: [{"uri": uri, "title": "web developer", "score": 0}])
     monkeypatch.setattr(worker, "_esco_resource_occupation",
                         lambda u: {"iscoGroup": {"uri": "http://data.europa.eu/esco/isco/C2513"}})
-    assert worker._lookup_isco("Web Developer") == (9999, 251, 2)
+    assert worker._lookup_isco("Web Developer") == (2513, 251, 2)
 
 
 def test_isco_lookup_without_match(monkeypatch):
